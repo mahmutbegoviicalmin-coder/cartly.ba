@@ -132,6 +132,17 @@ export function stateFromInternal(code?: number): ShipState | null {
 
 export const FINAL_STATES: ShipState[] = ["dostavljena", "vracena", "povrat_dostavljen", "otkazana"];
 
+/**
+ * Allowed state changes once a parcel is finished: a returned parcel can only
+ * move on to "povrat_dostavljen" (back at our depot); delivered, returned-home
+ * and cancelled parcels stay as they are. Open parcels can change freely.
+ */
+export function canTransition(from: ShipState | null | undefined, to: ShipState): boolean {
+  if (!from || from === to) return true;
+  if (from === "vracena") return to === "povrat_dostavljen";
+  return !FINAL_STATES.includes(from);
+}
+
 /** Order-table status that matches a shipment state (null = leave it). */
 export function orderStatusFor(state: ShipState): string | null {
   switch (state) {
@@ -376,6 +387,14 @@ export async function applyState(
 
   // Ignore out-of-order notifications that are older than what we have.
   if (ev.at && row.state_at && new Date(ev.at) < new Date(row.state_at)) {
+    return { duplicate: false, matched: true, orderNumber: row.order_number };
+  }
+
+  // A finished parcel never goes back to "in progress". After a return Skytec
+  // keeps sending "u dostavi" events while the parcel travels back to us; those
+  // must not turn a returned (or delivered) parcel into an open one again.
+  // The event itself is already logged above (webhooks) — only the state stays.
+  if (!canTransition(row.state as ShipState, ev.state)) {
     return { duplicate: false, matched: true, orderNumber: row.order_number };
   }
 
