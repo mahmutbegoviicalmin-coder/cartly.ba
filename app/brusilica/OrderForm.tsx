@@ -55,7 +55,7 @@ export default function OrderForm({ onFirstInteraction, onSuccess }: Props) {
       const res  = await fetch("/api/brusilica-order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ime, adresa: `${adresa}, ${postanski_broj} ${grad}`, grad, telefon, poklon: gift, externalId: (() => { try { return localStorage.getItem("_crt_eid") || ""; } catch { return ""; } })() }) });
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error || "Greška pri slanju.");
-      event("Purchase", { content_name: "Akumulatorska Brusilica M18 Set", content_ids: ["brusilica-m18-set"], content_type: "product", value: 84.9 + (gift ? GIFT_PRICE : 0), currency: "BAM" }, json.orderNumber);
+      event("Purchase", { content_name: "Akumulatorska Brusilica M18 Set", content_ids: ["brusilica-m18-set"], content_type: "product", value: 79.9 + (gift ? GIFT_PRICE : 0), currency: "BAM" }, json.orderNumber);
       onSuccess();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Greška pri slanju narudžbe. Pokušajte ponovo.");

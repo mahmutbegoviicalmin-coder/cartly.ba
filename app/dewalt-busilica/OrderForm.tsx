@@ -56,7 +56,7 @@ export default function OrderForm({ onFirstInteraction, onSuccess }: Props) {
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error || "Greška pri slanju.");
       // orderNumber as eventID deduplicates against the server-side CAPI event
-      event("Purchase", { content_name: "DeWalt 28V XR Set", value: 84.9 + (gift ? GIFT_PRICE : 0), currency: "BAM" }, json.orderNumber);
+      event("Purchase", { content_name: "DeWalt 28V XR Set", value: 74.9 + (gift ? GIFT_PRICE : 0), currency: "BAM" }, json.orderNumber);
       onSuccess();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Greška pri slanju narudžbe. Pokušajte ponovo.");
