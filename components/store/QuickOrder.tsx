@@ -365,7 +365,7 @@ function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConf
         return;
       }
       if (!json.duplicate) {
-        event("Purchase", { content_name: cfg.pixelName, content_ids: [cfg.pixelId], content_type: "product", value: total, currency: "BAM", num_items: cfg.maxQty ? qty : 1 }, json.orderNumber);
+        event("Purchase", { content_name: cfg.pixelName, content_ids: [cfg.pixelId], content_type: "product", value: subtotal + (gift ? GIFT_PRICE : 0), currency: "BAM", num_items: cfg.maxQty ? qty : 1 }, json.orderNumber);
       }
       setDone(json.orderNumber || "");
     } catch {
