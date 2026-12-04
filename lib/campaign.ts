@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 /**
- * Black November. Everything campaign-related (announcement bar, hero slider
+ * Black December. Everything campaign-related (announcement bar, hero slider
  * labels, card ribbons) switches off on its own when this moment passes:
- * 1 December 2026, 00:00 Sarajevo time (CET = UTC+1).
+ * 1 January 2027, 00:00 Sarajevo time (CET = UTC+1).
  */
 import { BLACK_NOVEMBER_END } from "./campaign-dates";
 

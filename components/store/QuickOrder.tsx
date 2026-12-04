@@ -25,8 +25,8 @@ import { ShipNote } from "@/components/store/ShipNote";
 const OPEN_EVENT = "cartly:quick-order";
 export const openQuickOrder = () => window.dispatchEvent(new Event(OPEN_EVENT));
 
-/** Length of the campaign the ring measures against (Black November = 30 days). */
-const CAMPAIGN_MS = 30 * 86_400_000;
+/** Length of the campaign the ring measures against (Black December = 30 days). */
+const CAMPAIGN_MS = 31 * 86_400_000;
 const SOON_MS = 48 * 3_600_000;
 
 // ─── Time + stock display ────────────────────────────────────────────────────
@@ -429,7 +429,7 @@ function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConf
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ background: theme.accent, color: theme.on }}>
                     <Check size={20} strokeWidth={3} />
                   </span>
-                  <p className="text-[15px] font-semibold leading-snug">Black November cijena je već uračunata</p>
+                  <p className="text-[15px] font-semibold leading-snug">Black December cijena je već uračunata</p>
                 </div>
               )}
 

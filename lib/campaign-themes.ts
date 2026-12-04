@@ -1,4 +1,4 @@
-// Colours of each product landing page, so Black November elements on that
+// Colours of each product landing page, so Black December elements on that
 // page (tape icons, timer, order-form note) use the page's own palette instead
 // of the store orange. `on` is the text colour that reads on `accent`.
 

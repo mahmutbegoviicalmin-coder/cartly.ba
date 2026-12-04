@@ -83,7 +83,7 @@ export default function Home() {
           </ul>
         </section>
 
-        {/* ═══ Black November ══════════════════════════════════════════════ */}
+        {/* ═══ Black December ══════════════════════════════════════════════ */}
         <DuringBlackNovember>
           <section id="black-november" className="scroll-mt-24 px-3 pt-14 sm:px-6 lg:pt-20">
             <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[36px] bg-[#F45B39]">
@@ -93,10 +93,10 @@ export default function Home() {
                   <div className="flex items-end gap-3 text-white">
                     <div className="min-w-0">
                       <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-extrabold uppercase tracking-[0.1em] text-[#F45B39]">
-                        <BadgePercent size={14} strokeWidth={2.5} /> Black November
+                        <BadgePercent size={14} strokeWidth={2.5} /> Black December
                       </p>
                       <h2 className="mt-3 text-[36px] font-black leading-[0.98] tracking-[-0.045em] sm:text-[56px]">Popusti do −{MAX_DISCOUNT}%</h2>
-                      <p className="mt-2 text-[15px] text-white/85 sm:text-[17px]">Najveća sniženja ove godine. Cijene se vraćaju 1. decembra.</p>
+                      <p className="mt-2 text-[15px] text-white/85 sm:text-[17px]">Najveća sniženja ove godine. Cijene se vraćaju 1. januara.</p>
                     </div>
                     <Lisko size={92} bubble="top-end" messages={["Klikni me!", "Najbolje cijene su ovdje 👇", "Ne čekaj, ističe 30.11.!"]} className="ml-auto hidden sm:block lg:hidden" />
                   </div>
@@ -112,7 +112,7 @@ export default function Home() {
 
                 <div className="mt-8 flex justify-center">
                   <Link href="/proizvodi?sort=discount" className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-[15px] font-bold text-[#F45B39] shadow-[0_10px_24px_-12px_rgba(80,20,5,0.5)] transition-transform hover:scale-[1.02] active:scale-95">
-                    Sve Black November ponude <ArrowRight size={16} strokeWidth={2.5} className="transition-transform group-hover:translate-x-0.5" />
+                    Sve Black December ponude <ArrowRight size={16} strokeWidth={2.5} className="transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </div>

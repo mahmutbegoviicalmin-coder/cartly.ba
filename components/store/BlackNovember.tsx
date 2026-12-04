@@ -9,9 +9,9 @@ import { MAX_DISCOUNT } from "@/lib/catalog";
 import { PageTheme, STORE_THEME, themeFor } from "@/lib/campaign-themes";
 
 /*
- * Everything Black November lives in this file and reads useBlackNovember(),
+ * Everything Black December lives in this file and reads useBlackNovember(),
  * so the bar, countdowns, card badges, product-page bar and order-form note
- * all switch off by themselves on 1 Dec 2026 00:00 Sarajevo time, without a
+ * all switch off by themselves on 1 Jan 2027 00:00 Sarajevo time, without a
  * deploy or a reload. On product pages the colours follow that page's own
  * palette (lib/campaign-themes.ts). The "back to home" link on product pages
  * stays after the campaign (as a slim strip).
@@ -53,7 +53,7 @@ export function BlackNovemberBar({ theme = STORE_THEME, home }: { theme?: PageTh
           </Link>
         )}
         <Link href="/proizvodi?sort=discount" className="group flex min-w-0 items-center gap-2.5 whitespace-nowrap">
-          <span className="font-semibold tracking-[0.01em]">Black November</span>
+          <span className="font-semibold tracking-[0.01em]">Black December</span>
           <span className="h-3 w-px bg-white/20" />
           <span className="text-white/70">do <span className="font-semibold text-white">−{MAX_DISCOUNT}%</span><span className="hidden sm:inline"> na sve proizvode</span></span>
           <span className="h-3 w-px bg-white/20" />
@@ -119,12 +119,12 @@ export function BlackNovemberPriceNote() {
   }
   return (
     <p className="mt-1.5 flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-[#2A1E18]">
-      <BadgePercent size={13} strokeWidth={2.25} className="shrink-0 text-[#F45B39]" /> Black November cijena
+      <BadgePercent size={13} strokeWidth={2.25} className="shrink-0 text-[#F45B39]" /> Black December cijena
     </p>
   );
 }
 
-/** Order-form line: Black November price applied. Uses the landing page's own colours. */
+/** Order-form line: Black December price applied. Uses the landing page's own colours. */
 export function BlackNovemberCartNote({ className = "" }: { className?: string }) {
   const bn = useBlackNovember();
   const theme = themeFor(usePathname());
@@ -135,7 +135,7 @@ export function BlackNovemberCartNote({ className = "" }: { className?: string }
         <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ background: theme.accent, color: theme.on }}>
           <Percent size={13} strokeWidth={3} />
         </span>
-        Black November cijena uračunata
+        Black December cijena uračunata
       </span>
       <span className="shrink-0 font-semibold tabular-nums" style={{ color: theme.accent }}>
         {bn.mounted ? `${bn.days}d ${pad2(bn.hours)}:${pad2(bn.minutes)}` : ""}
@@ -149,7 +149,7 @@ export function Countdown({ className = "" }: { className?: string }) {
   const bn = useBlackNovember();
   const cells: [number, string][] = [[bn.days, "dana"], [bn.hours, "sati"], [bn.minutes, "min"], [bn.seconds, "sek"]];
   return (
-    <div className={`flex gap-2 ${className}`} aria-label="Do kraja Black November akcije">
+    <div className={`flex gap-2 ${className}`} aria-label="Do kraja Black December akcije">
       {cells.map(([v, l]) => (
         <div key={l} className="flex w-[60px] flex-col items-center rounded-[14px] bg-white py-2.5 text-[#2A1E18] shadow-[0_6px_16px_-10px_rgba(110,45,25,0.4)] sm:w-[70px]">
           <span className="text-[22px] font-bold leading-none tabular-nums sm:text-[26px]">{bn.mounted ? pad2(v) : "00"}</span>

@@ -16,7 +16,7 @@ import { ShipNote } from "@/components/store/ShipNote";
 /** Flip to true when the set is sold out: CTAs and the form are replaced by a notice. */
 const OUT_OF_STOCK = false;
 
-// ─── Countdown: real end of Black November, hidden after it ends ─────────────
+// ─── Countdown: real end of Black December, hidden after it ends ─────────────
 function useCountdown() {
   const bn = useBlackNovember();
   if (!bn.mounted || !bn.active) return null;
@@ -203,7 +203,7 @@ export default function DeWaltPage() {
                 {timer && !OUT_OF_STOCK && (
                   <p className="flex items-center justify-center gap-1.5 text-[14px] text-[#6E6E73] sm:justify-start">
                     <Clock size={14} strokeWidth={2} />
-                    <span className="whitespace-nowrap"><span className="hidden min-[400px]:inline">Black November cijena</span><span className="min-[400px]:hidden">Cijena</span> završava za</span>
+                    <span className="whitespace-nowrap"><span className="hidden min-[400px]:inline">Black December cijena</span><span className="min-[400px]:hidden">Cijena</span> završava za</span>
                     <span className="whitespace-nowrap font-semibold tabular-nums text-[#1D1D1F]">{timer.d > 0 ? `${timer.d}d ` : ""}{pad(timer.h)}:{pad(timer.m)}:{pad(timer.s)}</span>
                   </p>
                 )}

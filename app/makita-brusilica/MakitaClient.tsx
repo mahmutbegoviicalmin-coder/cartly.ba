@@ -296,7 +296,7 @@ export default function MakitaClient() {
 
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: INK }}>
-                <Clock size={16} color={SALE} /> Black November cijena ističe za
+                <Clock size={16} color={SALE} /> Black December cijena ističe za
               </div>
               <Countdown />
             </div>
@@ -387,7 +387,7 @@ export default function MakitaClient() {
 
             <div className="mk-order-timer">
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600 }}>
-                <Clock size={16} color={SALE} /> Black November ističe za
+                <Clock size={16} color={SALE} /> Black December ističe za
               </span>
               <InlineTimer />
             </div>

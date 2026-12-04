@@ -31,7 +31,7 @@ export default function FloatingCTA() {
   function scrollToForm() {
     event("AddToCart", {
       content_name: "Akumulatorska Brusilica",
-      value:        74.9,
+      value:        79.9,
       currency:     "BAM",
     });
     const el = document.getElementById("narudzba");
@@ -70,7 +70,7 @@ export default function FloatingCTA() {
               Akumulatorska Brusilica
             </span>
             <span className="font-bold text-base leading-tight" style={{ color: ACCENT }}>
-              74,90 KM
+              79,90 KM
             </span>
           </div>
 
@@ -117,7 +117,7 @@ export default function FloatingCTA() {
               Akumulatorska Brusilica
             </span>
             <span className="font-bold text-sm leading-tight" style={{ color: ACCENT }}>
-              74,90 KM
+              79,90 KM
             </span>
           </div>
 

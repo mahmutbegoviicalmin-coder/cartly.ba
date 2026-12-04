@@ -79,7 +79,7 @@ const NOTIFS = [
   "Faruk iz Sarajeva", "Tarik iz Kaknja", "Amar iz Konjica", "Eldin iz Gračanice", "Samir iz Doboja",
 ];
 
-/** Real time left until the end of Black November (null after it ends). */
+/** Real time left until the end of Black December (null after it ends). */
 function useCountdown() {
   const bn = useBlackNovember();
   if (!bn.mounted || !bn.active) return null;
@@ -397,7 +397,7 @@ export default function ProductLanding({ c }: { c: LandingConfig }) {
                 </button>
                 {timer && (
                   <p className="flex items-center justify-center gap-1.5 text-[14px] text-[#6E6E73] sm:justify-start">
-                    <Clock size={14} strokeWidth={2} /> Black November cijena završava za
+                    <Clock size={14} strokeWidth={2} /> Black December cijena završava za
                     <span className="font-semibold tabular-nums text-[#1D1D1F]">{timer.d > 0 ? `${timer.d}d ` : ""}{pad(timer.h)}:{pad(timer.m)}:{pad(timer.s)}</span>
                   </p>
                 )}

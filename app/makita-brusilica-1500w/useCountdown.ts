@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { BLACK_NOVEMBER_END } from "@/lib/campaign-dates";
 
 /**
- * Countdown to the real end of the Black November price (same deadline as the
+ * Countdown to the real end of the Black December price (same deadline as the
  * site-wide order bar), so the page never shows two different deadlines.
  * Returns null until mounted (avoids hydration mismatch) and once the campaign is over.
  */

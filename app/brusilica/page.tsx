@@ -14,7 +14,7 @@ import HeroImage from "./HeroImage";
 import OrderForm from "./OrderForm";
 import { ShipNote } from "@/components/store/ShipNote";
 
-// ─── Countdown: real end of Black November, hidden after it ends ─────────────
+// ─── Countdown: real end of Black December, hidden after it ends ─────────────
 function useCountdown() {
   const bn = useBlackNovember();
   if (!bn.mounted || !bn.active) return null;
@@ -73,7 +73,7 @@ export default function BrusilicaPage() {
       content_name: "Akumulatorska Brusilica M18 Set",
       content_ids:  ["brusilica-m18-set"],
       content_type: "product",
-      value:        74.9,
+      value:        79.9,
       currency:     "BAM",
     });
   }, []);
@@ -81,7 +81,7 @@ export default function BrusilicaPage() {
   const fireCheckout = useCallback(() => {
     if (checkoutFired.current) return;
     checkoutFired.current = true;
-    event("InitiateCheckout", { value: 74.9, currency: "BAM" });
+    event("InitiateCheckout", { value: 79.9, currency: "BAM" });
   }, []);
 
   function scrollToForm() {
@@ -168,9 +168,9 @@ export default function BrusilicaPage() {
             {/* Buy */}
             <div className="lg:col-start-1 lg:row-start-2 lg:mt-8 lg:self-start">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[40px] font-semibold leading-none tracking-[-0.04em] tabular-nums lg:text-[52px]">74,90 KM</span>
+                <span className="text-[40px] font-semibold leading-none tracking-[-0.04em] tabular-nums lg:text-[52px]">79,90 KM</span>
                 <span className="text-[17px] text-[#86868B] line-through tabular-nums">149,90 KM</span>
-                <span className="rounded-full bg-[#CC0000]/10 px-2.5 py-1 text-[13px] font-semibold text-[#CC0000]">−50%</span>
+                <span className="rounded-full bg-[#CC0000]/10 px-2.5 py-1 text-[13px] font-semibold text-[#CC0000]">−47%</span>
               </div>
               <p className="mt-2 text-[14px] text-[#6E6E73]">+ 10,00 KM dostava · plaćanje pouzećem</p>
 
@@ -184,7 +184,7 @@ export default function BrusilicaPage() {
                 {timer && (
                   <p className="flex items-center justify-center gap-1.5 text-[14px] text-[#6E6E73] sm:justify-start">
                     <Clock size={14} strokeWidth={2} />
-                    <span className="whitespace-nowrap"><span className="hidden min-[400px]:inline">Black November cijena</span><span className="min-[400px]:hidden">Cijena</span> završava za</span>
+                    <span className="whitespace-nowrap"><span className="hidden min-[400px]:inline">Black December cijena</span><span className="min-[400px]:hidden">Cijena</span> završava za</span>
                     <span className="whitespace-nowrap font-semibold tabular-nums text-[#1D1D1F]">{timer.d > 0 ? `${timer.d}d ` : ""}{pad(timer.h)}:{pad(timer.m)}:{pad(timer.s)}</span>
                   </p>
                 )}
@@ -249,7 +249,7 @@ export default function BrusilicaPage() {
                   onClick={scrollToForm}
                   className="brs-ghost mt-8 inline-flex h-[50px] items-center gap-2 rounded-full bg-[#1D1D1F] px-7 text-[16px] font-semibold text-white hover:bg-black"
                 >
-                  Naruči set za 74,90 KM <ArrowRight size={17} strokeWidth={2.25} />
+                  Naruči set za 79,90 KM <ArrowRight size={17} strokeWidth={2.25} />
                 </button>
               </div>
             </div>
@@ -276,7 +276,7 @@ export default function BrusilicaPage() {
                   onClick={scrollToForm}
                   className="brs-ghost mt-7 hidden h-[50px] items-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-[#CC0000] hover:bg-white/90 lg:inline-flex"
                 >
-                  Naruči za 74,90 KM <ArrowRight size={17} strokeWidth={2.25} />
+                  Naruči za 79,90 KM <ArrowRight size={17} strokeWidth={2.25} />
                 </button>
               </div>
 
@@ -296,7 +296,7 @@ export default function BrusilicaPage() {
                   onClick={scrollToForm}
                   className="brs-ghost flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-white text-[16px] font-semibold text-[#CC0000] hover:bg-white/90"
                 >
-                  Naruči za 74,90 KM <ArrowRight size={17} strokeWidth={2.25} />
+                  Naruči za 79,90 KM <ArrowRight size={17} strokeWidth={2.25} />
                 </button>
               </div>
             </div>

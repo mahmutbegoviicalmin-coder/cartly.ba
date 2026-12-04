@@ -111,7 +111,7 @@ const PRODUCTS = [
     category:  "Profesionalni alat",
     name:      "Akumulatorska Brusilica",
     image:     "/images/brusilica.webp",
-    price:     "74,90 KM",
+    price:     "79,90 KM",
     oldPrice:  "159,90 KM",
     discount:  53,
     hot:       true,

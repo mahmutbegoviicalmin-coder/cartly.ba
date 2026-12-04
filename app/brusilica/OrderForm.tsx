@@ -8,7 +8,7 @@ import { GIFT_PRICE } from "@/lib/gift";
 import { BlackNovemberCartNote } from "@/components/store/BlackNovember";
 
 const RED = "#CC0000";
-const PRICE = 74.9;
+const PRICE = 79.9;
 const SHIPPING = 10;
 
 const km = (n: number) => `${n.toFixed(2).replace(".", ",")}\u00a0KM`;

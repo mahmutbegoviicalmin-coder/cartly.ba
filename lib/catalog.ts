@@ -39,7 +39,7 @@ export const CATALOG: CatalogProduct[] = [
   // ── Alati ──────────────────────────────────────────────────────────────────
   { slug: "milwaukee-set-31",       name: "Milwaukee Set 3.1",              short: "Bušilica, udarni odvijač, brusilica, 2 baterije i kofer", category: "alati", price: 149,   oldPrice: 220,    image: "/milwaukee-set-31/hero.png",  bestseller: true, keywords: "set alata odvijac" },
   { slug: "dewalt-busilica",        name: "DeWalt 28V XR Set",              short: "Bušilica, 2 baterije, punjač i 15+ alata u koferu",    category: "alati", price: 69.9,  oldPrice: 199.9,  image: "/dewalt/busilica.webp",       bestseller: true, keywords: "busilica set alata kofer" },
-  { slug: "brusilica",              name: "Akumulatorska brusilica M18",    short: "2 baterije, punjač, štitnik i kofer",                  category: "alati", price: 74.9,  oldPrice: 149.9,  image: "/brusilica/brusilica-hero.webp", bestseller: true, keywords: "flex brusilica milwaukee" },
+  { slug: "brusilica",              name: "Akumulatorska brusilica M18",    short: "2 baterije, punjač, štitnik i kofer",                  category: "alati", price: 79.9,  oldPrice: 149.9,  image: "/brusilica/brusilica-hero.webp", bestseller: true, keywords: "flex brusilica milwaukee" },
   { slug: "motorna-pila",           name: "Motorna pila 4,9 KS",            short: "Benzinski motor, mač 40 cm, automatsko podmazivanje",  category: "alati", price: 104.9, oldPrice: 299,    image: "/motorka/motorka1.png",       bestseller: true, keywords: "motorka testera drvo" },
   { slug: "milwaukee-busilica",     name: "Milwaukee M18 bušilica",         short: "Akumulatorska bušilica 18V",                           category: "alati", price: 69.9,  oldPrice: 179.9,  image: "/images/milwaukee.png",       bestseller: true, keywords: "busilica odvijac" },
   { slug: "set-2u1",                name: "Set 2 u 1: bušilica + brusilica", short: "Dva alata u jednom setu",                             category: "alati", price: 104.9, oldPrice: 199.9,  image: "/set2u1/set.png",             bestseller: true, keywords: "set busilica brusilica" },
@@ -112,7 +112,7 @@ export const MAX_DISCOUNT = Math.max(...CATALOG.map(discountPct));
 /** The one accent colour on store pages, used only for discounts and the campaign. */
 export const BRAND = "#F45B39";
 
-/** Biggest discounts first, for the Black November deals rail. */
+/** Biggest discounts first, for the Black December deals rail. */
 export const topDeals = (count = 8) =>
   [...CATALOG].filter(p => discountPct(p) > 0).sort((a, b) => discountPct(b) - discountPct(a)).slice(0, count);
 

@@ -8,7 +8,7 @@ export default function PixelEvents() {
     event("ViewContent", {
       content_name:     "Akumulatorska Brusilica",
       content_category: "Profesionalni alat",
-      value:            74.9,
+      value:            79.9,
       currency:         "BAM",
     });
   }, []);

@@ -30,7 +30,7 @@ function buildSlides(bnActive: boolean): Slide[] {
   const s = (slug: string) => bySlug(slug)!;
   const out: Slide[] = [];
   if (bnActive) out.push({
-    key: "bn", product: s("set-2u1"), kicker: "Black November", title: `Do −${MAX_DISCOUNT}%\nna sve proizvode`, watermark: `−${MAX_DISCOUNT}%`,
+    key: "bn", product: s("set-2u1"), kicker: "Black December", title: `Do −${MAX_DISCOUNT}%\nna sve proizvode`, watermark: `−${MAX_DISCOUNT}%`,
     bg: "radial-gradient(120% 90% at 75% 30%, #FF7A55 0%, #F45B39 45%, #D9431F 100%)", light: true, btn: "#2A1E18", btnText: "#FFFFFF", shadow: "90,20,5", campaign: true,
   });
   out.push(

@@ -73,7 +73,7 @@ export default function StoreHeader() {
               {bn.active && (
                 <Link href="/proizvodi?sort=discount" className="mr-3 inline-flex h-8 items-center gap-2 rounded-full bg-[#FDEDE7] px-3.5 text-[13px] font-semibold text-[#F45B39]">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: BRAND }} />
-                  Black November
+                  Black December
                 </Link>
               )}
               {CATEGORIES.map(c => (
@@ -228,7 +228,7 @@ export default function StoreHeader() {
 
             {bn.active && (
               <Link href="/proizvodi?sort=discount" onClick={() => setMenuOpen(false)} className="relative mt-4 block overflow-hidden rounded-[18px] bg-[#F45B39] p-4 text-white">
-                <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/80"><span className="h-1.5 w-1.5 rounded-full bg-white" />Black November</span>
+                <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/80"><span className="h-1.5 w-1.5 rounded-full bg-white" />Black December</span>
                 <span className="mt-1 block text-[17px] font-semibold">Popusti do −{MAX_DISCOUNT}%</span>
               </Link>
             )}

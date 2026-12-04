@@ -248,7 +248,7 @@ html:has(#bn-strip) { --bn-h: 36px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 26s linear infinite; }
 
-/* Black November badge on product cards */
+/* Black December badge on product cards */
 .bn-badge { background-image: repeating-linear-gradient(-45deg, #F45B39 0 7px, #E2482A 7px 14px); background-size: 19.8px 100%; }
 .group:hover .bn-badge { animation: tape-move .8s linear infinite; }
 @keyframes flame-wiggle { 0%,100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-12deg) scale(1.15); } 75% { transform: rotate(10deg) scale(1.1); } }
