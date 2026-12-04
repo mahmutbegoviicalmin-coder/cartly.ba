@@ -52,7 +52,7 @@ const range = (from: number, to: number, soldOut: number[] = []): QuickVariant[]
 
 export const QUICK_ORDER: Record<string, QuickOrderConfig> = {
   "milwaukee-set-31":       { api: "/api/milwaukee-set-order", price: 149,   delivery: 10, requirePostal: true, maxQty: 3, externalId: true, pixelId: "milwaukee-set-31", pixelName: "Milwaukee Set 3.1" },
-  "dewalt-busilica":        { api: "/api/dewalt-order",        price: 69.9,  delivery: 10, pixelId: "dewalt-busilica", pixelName: "DeWalt 28V XR Set" },
+  "dewalt-busilica":        { api: "/api/dewalt-order",        price: 74.9,  delivery: 10, pixelId: "dewalt-busilica", pixelName: "DeWalt 28V XR Set" },
   "brusilica":              { api: "/api/brusilica-order",     price: 79.9,  delivery: 10, externalId: true, pixelId: "brusilica-m18-set", pixelName: "Akumulatorska Brusilica M18 Set" },
   "motorna-pila":           { api: "/api/orders",              price: 104.9, delivery: 10, requirePostal: true, externalId: true, extra: { productId: "motorna-pila" }, pixelId: "motorna-pila", pixelName: "Motorna pila 4,9 KS" },
   "milwaukee-busilica":     { api: "/api/narudzba",            price: 69.9,  delivery: 10, pixelId: "milwaukee-busilica", pixelName: "Milwaukee M18 bušilica" },

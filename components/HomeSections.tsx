@@ -131,7 +131,7 @@ const PRODUCTS = [
     category:  "Profesionalni alat",
     name:      "DeWalt 28V XR Bušilica Set",
     image:     "/images/dewalt.png",
-    price:     "69,90 KM",
+    price:     "74,90 KM",
     oldPrice:  "199,90 KM",
     discount:  65,
     hot:       true,

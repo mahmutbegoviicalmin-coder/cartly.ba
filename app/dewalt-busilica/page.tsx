@@ -81,7 +81,7 @@ export default function DeWaltPage() {
       content_name: "DeWalt 28V XR Set",
       content_ids:  ["dewalt-28v-xr-set"],
       content_type: "product",
-      value:        69.9,
+      value:        74.9,
       currency:     "BAM",
     });
   }, []);
@@ -89,7 +89,7 @@ export default function DeWaltPage() {
   const fireCheckout = useCallback(() => {
     if (checkoutFired.current) return;
     checkoutFired.current = true;
-    event("InitiateCheckout", { value: 69.9, currency: "BAM" });
+    event("InitiateCheckout", { value: 74.9, currency: "BAM" });
   }, []);
 
   function scrollToForm() {
@@ -186,9 +186,9 @@ export default function DeWaltPage() {
             {/* Buy */}
             <div className="mt-4 lg:col-start-1 lg:row-start-2 lg:mt-8 lg:self-start">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[40px] font-semibold leading-none tracking-[-0.04em] tabular-nums lg:text-[52px]">69,90 KM</span>
+                <span className="text-[40px] font-semibold leading-none tracking-[-0.04em] tabular-nums lg:text-[52px]">74,90 KM</span>
                 <span className="text-[17px] tabular-nums text-[#86868B] line-through">199,90 KM</span>
-                <span className="rounded-full bg-[#FFC400] px-2.5 py-1 text-[13px] font-semibold text-[#111]">−65%</span>
+                <span className="rounded-full bg-[#FFC400] px-2.5 py-1 text-[13px] font-semibold text-[#111]">−63%</span>
               </div>
               <p className="mt-2 text-[14px] text-[#6E6E73]">+ 10,00 KM dostava · plaćanje pouzećem</p>
 
@@ -282,7 +282,7 @@ export default function DeWaltPage() {
                     onClick={scrollToForm}
                     className="dw-ghost mt-8 inline-flex h-[50px] items-center gap-2 rounded-full bg-[#1D1D1F] px-7 text-[16px] font-semibold text-white hover:bg-black"
                   >
-                    Naruči set za 69,90 KM <ArrowRight size={17} strokeWidth={2.25} />
+                    Naruči set za 74,90 KM <ArrowRight size={17} strokeWidth={2.25} />
                   </button>
                 )}
               </div>
@@ -310,7 +310,7 @@ export default function DeWaltPage() {
                     onClick={scrollToForm}
                     className="dw-cta mt-7 hidden h-[50px] items-center gap-2 rounded-full px-7 text-[16px] font-semibold lg:inline-flex"
                   >
-                    Naruči za 69,90 KM <ArrowRight size={17} strokeWidth={2.25} />
+                    Naruči za 74,90 KM <ArrowRight size={17} strokeWidth={2.25} />
                   </button>
                 )}
               </div>
@@ -331,7 +331,7 @@ export default function DeWaltPage() {
                     onClick={scrollToForm}
                     className="dw-cta flex h-[52px] w-full items-center justify-center gap-2 rounded-full text-[16px] font-semibold"
                   >
-                    Naruči za 69,90 KM <ArrowRight size={17} strokeWidth={2.25} />
+                    Naruči za 74,90 KM <ArrowRight size={17} strokeWidth={2.25} />
                   </button>
                 </div>
               )}
