@@ -209,7 +209,7 @@ export default function StoreHeader() {
       </div>
 
       {/* ── Mobile drawer ──────────────────────────────────────────── */}
-      <div className={`fixed inset-0 z-[70] md:hidden ${menuOpen ? "visible" : "invisible"}`} role="dialog" aria-modal="true" aria-label="Meni" aria-hidden={!menuOpen}>
+      <div className={`fixed inset-0 z-[70] overflow-hidden md:hidden ${menuOpen ? "visible" : "invisible"}`} role="dialog" aria-modal="true" aria-label="Meni" aria-hidden={!menuOpen}>
         <div className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${menuOpen ? "opacity-100" : "opacity-0"}`} onClick={() => setMenuOpen(false)} />
         <div className={`absolute inset-y-0 right-0 flex w-[88%] max-w-[400px] flex-col bg-white shadow-2xl transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${menuOpen ? "translate-x-0" : "translate-x-full"}`}>
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#E8E8ED] px-4">

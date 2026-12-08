@@ -7,6 +7,7 @@ import { CampaignBarGate } from "@/components/store/BlackNovember";
 import { QuickOrderGate } from "@/components/store/QuickOrder";
 import { CheckoutDraft } from "@/components/store/CheckoutDraft";
 import { StructuredData } from "@/components/store/StructuredData";
+import { WinterEdition } from "@/components/store/WinterEdition";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const sora = Sora({
@@ -107,6 +108,7 @@ export default function RootLayout({
         {children}
         <QuickOrderGate />
         <CheckoutDraft />
+        <WinterEdition />
         <Analytics />
       </body>
     </html>
