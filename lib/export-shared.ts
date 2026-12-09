@@ -325,6 +325,9 @@ export function buildXExpress(rows: NormOrder[]) {
   return XLSX.write(wb, { type: "buffer", bookType: "xlsx" });
 }
 
+/** Delivery note on every Skytec parcel (API and Excel). */
+export const COURIER_NOTE = "Pozvati prije dostave";
+
 /** Skytec Express format — Pošiljke + Legenda sheets, matching Posiljke.xlsx. */
 export function buildSkytec(rows: NormOrder[]) {
   const HEADERS = [
@@ -346,7 +349,7 @@ export function buildSkytec(rows: NormOrder[]) {
     o.units,
     o.ukupno,
     "",
-    "",
+    COURIER_NOTE,
     0,
     0,
     0,

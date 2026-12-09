@@ -7,7 +7,7 @@
 //       SKYTEC_WEBHOOK_SECRET   value Skytec must send in X-Webhook-Key
 // ─────────────────────────────────────────────────────────────────────────────
 import type { getSupabaseAdmin } from "@/lib/supabase-server";
-import { normalize, lookupPTT, type NormOrder } from "@/lib/export-shared";
+import { normalize, lookupPTT, COURIER_NOTE, type NormOrder } from "@/lib/export-shared";
 
 type Sb = ReturnType<typeof getSupabaseAdmin>;
 
@@ -266,6 +266,7 @@ export function toPosiljka(o: NormOrder, ptt: string) {
     primalacPtt: ptt,
     primalacTelefon: o.telefon,
     primalacKontakt: firstName,
+    napomena: COURIER_NOTE,
   };
 }
 

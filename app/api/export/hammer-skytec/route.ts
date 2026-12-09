@@ -2,6 +2,7 @@ import { isAdmin, isSupplier } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase-server";
 import { stripIp } from "@/lib/order-ip";
+import { COURIER_NOTE } from "@/lib/export-shared";
 import * as XLSX from "xlsx";
 import pttData from "@/data/ptt-bih.json";
 
@@ -164,7 +165,7 @@ export async function GET(request: NextRequest) {
         qty,
         o.ukupno ?? 0,
         "",
-        "",
+        COURIER_NOTE,
         o.ukupno ?? 0,
         0,
         0,
