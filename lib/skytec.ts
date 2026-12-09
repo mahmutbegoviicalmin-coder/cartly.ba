@@ -140,7 +140,26 @@ export const FINAL_STATES: ShipState[] = ["dostavljena", "vracena", "povrat_dost
 export function canTransition(from: ShipState | null | undefined, to: ShipState): boolean {
   if (!from || from === to) return true;
   if (from === "vracena") return to === "povrat_dostavljen";
+  // A delayed parcel stays "odgođena" until it is delivered or returned: Skytec
+  // keeps reporting it as "u dostavi" while it waits for the next attempt.
+  if (from === "odgodjena") return to === "sporna" || FINAL_STATES.includes(to);
   return !FINAL_STATES.includes(from);
+}
+
+/**
+ * /shipment/status only says "3 = u dostavi" for a parcel whose delivery failed
+ * ("Primalac nije na adresi", "se ne javlja"…). The tracking history has the
+ * real story: 10/40 delivered, 12 returned, 100–199 a failed delivery attempt.
+ */
+export function stateFromTrack(track: SkyTrackItem[]): ShipState | null {
+  let state: ShipState | null = null;
+  for (const t of track) {
+    const c = Number(t.sifra);
+    if (c === 10 || c === 40) return "dostavljena";
+    if (c === 12) state = "vracena";
+    else if (c >= 100 && c < 200 && state !== "vracena") state = "odgodjena";
+  }
+  return state;
 }
 
 /** Order-table status that matches a shipment state (null = leave it). */
@@ -499,7 +518,12 @@ export async function pollOpenShipments(
     for (let r = queue.shift(); r && Date.now() < deadline; r = queue.shift()) {
       try {
         const s = await getStatus(r.sky_sifra);
-        const state = stateFromInternal(s.status);
+        let state = stateFromInternal(s.status);
+        // "U dostavi" can hide a failed attempt or a return — check the history.
+        if (state === "u_dostavi") {
+          const fromTrack = stateFromTrack(await getTrack({ sifra: r.sky_sifra }).catch(() => []));
+          if (fromTrack === "odgodjena" || fromTrack === "vracena") state = fromTrack;
+        }
         if (state && state !== r.state) {
           await applyState(sb, { sky_sifra: r.sky_sifra, order_number: r.order_number }, {
             state, source: "poll", code: String(s.status), label: STATE_LABEL[state], raw: s,
