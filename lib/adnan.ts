@@ -9,7 +9,7 @@ export const ADNAN_PRODUCTS: Record<string, { label: string; cost: number; base:
   // delivery = what the customer pays for delivery (0 = free delivery, we pay the postage).
   // Used only when the parcel has no order row; otherwise the order's `dostava` counts.
   MKK: { label: "Makita brusilica 1500W",   cost: 29, base: 57.9, delivery: 0 },
-  MKB: { label: "Makita aku brusilica",     cost: 55, base: 84.9, delivery: 0 },
+  MKB: { label: "Makita aku brusilica",     cost: 55, base: 89.9, delivery: 0 },
   BRS: { label: "Milwaukee aku brusilica",  cost: 55, base: 89.9, delivery: 10 },
   DWL: { label: "DeWalt set",               cost: 50, base: 84.9, delivery: 10 },
 };

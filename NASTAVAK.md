@@ -110,7 +110,7 @@ Svi API-ji koriste `guardCustomerOrder` iz `lib/order-guard.ts`:
 | milwaukee-busilica | `/api/narudzba` | — | — | 69,90 | 10 |
 | set-2u1 | `/api/set2u1-order` | prezime + **poštanski** | `postanski_broj`, `kolicina` | 104,90 | 10 |
 | zirafa-brusilica | `/api/zirafa-order` | — | `externalId` | 169,90 | 10 |
-| makita-brusilica | `/api/makita-order` | prezime + **poštanski** | `postanski_broj`, `externalId`, `sourceUrl` | 84,90 | **0** |
+| makita-brusilica | `/api/makita-order` | prezime + **poštanski** | `postanski_broj`, `externalId`, `sourceUrl` | 89,90 | **0** |
 | makita-brusilica-1500w | `/api/makita-1500-order` | prezime + **poštanski** | `postanski_broj`, `externalId`, `sourceUrl` | 57,90 | **0** |
 | masina-za-sisanje | `/api/masina-order` | — | `kolicina`, `externalId` | 89,90 | 10 |
 | celicna-cetka | `/api/cetka-order` | — | — (1+1 gratis) | 24,90 | 10 |

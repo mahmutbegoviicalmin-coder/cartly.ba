@@ -58,7 +58,7 @@ export const QUICK_ORDER: Record<string, QuickOrderConfig> = {
   "milwaukee-busilica":     { api: "/api/narudzba",            price: 69.9,  delivery: 10, pixelId: "milwaukee-busilica", pixelName: "Milwaukee M18 bušilica" },
   "set-2u1":                { api: "/api/set2u1-order",        price: 104.9, delivery: 10, requirePostal: true, maxQty: 3, pixelId: "set-2u1", pixelName: "Set 2 u 1" },
   "zirafa-brusilica":       { api: "/api/zirafa-order",        price: 169.9, delivery: 10, externalId: true, pixelId: "zirafa-brusilica", pixelName: "Žirafa brusilica" },
-  "makita-brusilica":       { api: "/api/makita-order",        price: 84.9,  delivery: 0,  requirePostal: true, externalId: true, sourceUrl: true, pixelId: "makita-brusilica", pixelName: "Makita aku brusilica" },
+  "makita-brusilica":       { api: "/api/makita-order",        price: 89.9,  delivery: 0,  requirePostal: true, externalId: true, sourceUrl: true, pixelId: "makita-brusilica", pixelName: "Makita aku brusilica" },
   "makita-brusilica-1500w": { api: "/api/makita-1500-order",   price: 57.9,  delivery: 0,  requirePostal: true, externalId: true, sourceUrl: true, pixelId: "makita-brusilica-1500w", pixelName: "Makita brusilica 1500W" },
   "masina-za-sisanje":      { api: "/api/masina-order",        price: 89.9,  delivery: 10, maxQty: 3, externalId: true, pixelId: "masina-za-sisanje", pixelName: "Mašina za šišanje ovaca 1200W" },
   "celicna-cetka":          { api: "/api/cetka-order",         price: 24.9,  delivery: 10, pixelId: "celicna-cetka", pixelName: "Čelična četka za trimer (1+1 gratis)" },

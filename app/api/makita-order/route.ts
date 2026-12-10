@@ -5,7 +5,7 @@ import { sendCAPIEvent, getClientIP, getClientUA, getFbc, getFbp } from "@/lib/m
 import { guardCustomerOrder } from "@/lib/order-guard";
 import { stampIp } from "@/lib/order-ip";
 
-const UNIT_PRICE = 84.9;
+const UNIT_PRICE = 89.9;
 const GIFT_PRICE = 5;
 const DELIVERY   = 0;
 const PRODUCT    = "Makita Aku Brusilica";
