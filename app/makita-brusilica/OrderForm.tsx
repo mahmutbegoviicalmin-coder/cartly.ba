@@ -258,7 +258,7 @@ export default function OrderForm({ onClose }: { onClose?: () => void }) {
       <div style={{ background: BG, borderRadius: 18, padding: "16px 18px", display: "flex", flexDirection: "column", gap: 9 }}>
         <Row label={PRODUCT} value={fmt(UNIT_PRICE)} />
         {gift && <Row label="Poklon iznenađenja" value={`+${fmt(GIFT_PRICE)}`} />}
-        <Row label="Dostava" value="Besplatna" accent />
+        <Row label="Dostava" value={fmt(DELIVERY)} />
         <div style={{ height: 1, background: LINE, margin: "3px 0" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <span style={{ fontSize: 15, fontWeight: 600, color: INK }}>Ukupno za platiti</span>
@@ -286,7 +286,7 @@ export default function OrderForm({ onClose }: { onClose?: () => void }) {
       </button>
 
       <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", fontSize: 12, color: MUTED }}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><Truck size={13} /> Besplatna dostava</span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><Truck size={13} /> Dostava 10 KM</span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><Banknote size={13} /> Pouzećem</span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ShieldCheck size={13} /> Garancija</span>
       </div>

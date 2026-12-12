@@ -15,10 +15,10 @@ export const F      = `-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF 
 // ── Product + pricing (single source of truth for the client) ──────────────
 export const PRODUCT     = "Makita Aku Brusilica";
 export const CONTENT_ID  = "makita-aku-brusilica";
-export const UNIT_PRICE  = 89.9;
-export const OLD_PRICE   = 139.9;
+export const UNIT_PRICE  = 79.9;
+export const OLD_PRICE   = 199.9;
 export const GIFT_PRICE  = 5;
-export const DELIVERY    = 0;
+export const DELIVERY    = 10;
 
 export function fmt(n: number) {
   return n.toFixed(2).replace(".", ",") + " KM";

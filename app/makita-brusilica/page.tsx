@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   ...productSeo("makita-brusilica"),
   title: "Makita Aku Brusilica sa Potenciometrom | Cartly.ba",
   description:
-    "Makita aku brusilica sa regulacijom brzine, brushless motorom i 2 baterije. Akcija 89,90 KM umjesto 139,90 KM. Besplatna dostava, plaćanje pouzećem po cijeloj BiH.",
+    "Makita aku brusilica sa regulacijom brzine, brushless motorom i 2 baterije. Akcija 79,90 KM umjesto 199,90 KM. Dostava 10 KM, plaćanje pouzećem po cijeloj BiH.",
 };
 
 export default function MakitaBrusilicaPage() {
