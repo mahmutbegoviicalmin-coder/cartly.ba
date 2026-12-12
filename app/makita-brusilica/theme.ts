@@ -25,7 +25,7 @@ export function fmt(n: number) {
 }
 
 export const IMG = {
-  kit:      "/makita-brusilica/makita-komplet.jpg",
+  kit:      "/makita-brusilica/makita-komplet-5ah.jpg",
   side:     "/makita-brusilica/makita-1.jpg",
   top:      "/makita-brusilica/makita-4.jpg",
   exploded: "/makita-brusilica/exploded-view.jpg",

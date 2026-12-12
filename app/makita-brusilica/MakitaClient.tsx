@@ -56,10 +56,10 @@ const FEATURES = [
   },
   {
     Icon: BatteryFull, eyebrow: "Dvije baterije", title: "Dok jedna radi, druga se puni.",
-    body: "Dvije baterije od 6.0 Ah i brzi punjač. Rad bez pauze cijeli dan, a indikator na bateriji pokazuje koliko energije je ostalo.",
+    body: "Dvije baterije od 5.0 Ah i brzi punjač. Rad bez pauze cijeli dan, a indikator na bateriji pokazuje koliko energije je ostalo.",
     img: IMG.kit, label: "Baterije i punjač",
     points: [
-      { Icon: BatteryFull, t: "2× 6.0 Ah" },
+      { Icon: BatteryFull, t: "2× 5.0 Ah" },
       { Icon: Zap,         t: "Brzi punjač" },
       { Icon: Gauge,       t: "Indikator napunjenosti" },
     ],
@@ -75,7 +75,7 @@ const BENTO = [
 
 const IN_BOX: { Icon: typeof Star; title: string; desc: string }[] = [
   { Icon: Gauge,       title: "Aku brusilica sa potenciometrom", desc: "Brushless motor, regulacija brzine" },
-  { Icon: BatteryFull, title: "2× baterija 6.0 Ah",             desc: "Li-ion sa indikatorom napunjenosti" },
+  { Icon: BatteryFull, title: "2× baterija 5.0 Ah",             desc: "Li-ion sa indikatorom napunjenosti" },
   { Icon: Zap,         title: "Brzi punjač",                    desc: "Sa LED indikatorom punjenja" },
   { Icon: Hand,        title: "Bočna drška",                    desc: "Gumirana, za sigurniji hvat" },
   { Icon: ShieldCheck, title: "Zaštitni štitnik diska",         desc: "Podesiv, sa brzom stezaljkom" },
@@ -88,7 +88,7 @@ const SPECS: [string, string][] = [
   ["Tip motora",        "Brushless (bez četkica)"],
   ["Regulacija brzine", "Potenciometar, više stepeni"],
   ["Prečnik diska",     "125 mm"],
-  ["Baterije",          "2× Li-ion 6.0 Ah"],
+  ["Baterije",          "2× Li-ion 5.0 Ah"],
   ["Punjač",            "Brzi punjač sa LED indikatorom"],
   ["Pakovanje",         "Kofer sa kompletnom opremom"],
 ];
