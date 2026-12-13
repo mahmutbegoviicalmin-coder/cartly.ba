@@ -12,10 +12,10 @@ import {
 } from "./theme";
 import { ShipNote } from "@/components/store/ShipNote";
 
-type Fields = { ime: string; prezime: string; telefon: string; grad: string; postanski: string; adresa: string };
+type Fields = { ime: string; telefon: string; grad: string; postanski: string; adresa: string };
 type Errs   = Partial<Record<keyof Fields, string>>;
 
-const EMPTY: Fields = { ime: "", prezime: "", telefon: "", grad: "", postanski: "", adresa: "" };
+const EMPTY: Fields = { ime: "", telefon: "", grad: "", postanski: "", adresa: "" };
 
 /** Saturday or Sunday in Sarajevo: couriers don't pick up, so the parcel leaves on Monday. */
 function isWeekendInSarajevo(): boolean {
@@ -118,11 +118,9 @@ export default function OrderForm({ onClose }: { onClose?: () => void }) {
 
   function validate(): Errs {
     const e: Errs = {};
-    if (fields.ime.trim().length < 2)     e.ime     = "Unesite ime";
-    if (fields.prezime.trim().length < 2) e.prezime = "Unesite prezime";
+    if (fields.ime.trim().length < 2)     e.ime     = "Unesite ime i prezime";
     if (!isValidBaPhone(fields.telefon))  e.telefon = PHONE_ERROR;
     if (fields.grad.trim().length < 2)    e.grad    = "Unesite grad";
-    if (!/^\d{5}$/.test(fields.postanski)) e.postanski = "Unesite poštanski broj (5 cifara)";
     if (fields.adresa.trim().length < 3)  e.adresa  = "Unesite ulicu i broj";
     return e;
   }
@@ -142,7 +140,12 @@ export default function OrderForm({ onClose }: { onClose?: () => void }) {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
         body:    JSON.stringify({
-          ...fields,
+          ime:       fields.ime,
+          telefon:   fields.telefon,
+          grad:      fields.grad,
+          adresa:    fields.adresa,
+          // Optional: only a full 5-digit code is sent, anything else is left out.
+          postanski: /^\d{5}$/.test(fields.postanski) ? fields.postanski : "",
           poklon: gift,
           externalId,
           sourceUrl: window.location.href,
@@ -179,7 +182,7 @@ export default function OrderForm({ onClose }: { onClose?: () => void }) {
           <Check size={32} color="#fff" strokeWidth={2.6} />
         </motion.div>
         <h3 style={{ margin: "0 0 8px", fontSize: 26, fontWeight: 600, color: INK, letterSpacing: "-0.03em" }}>
-          Hvala, {fields.ime.trim()}!
+          Hvala, {fields.ime.trim().split(/\s+/)[0]}!
         </h3>
         <p style={{ margin: "0 auto", maxWidth: 340, fontSize: 15, lineHeight: 1.55, color: MUTED }}>
           Vaša narudžba je primljena{gift ? " zajedno sa poklonom iznenađenja" : ""}.{" "}
@@ -213,23 +216,19 @@ export default function OrderForm({ onClose }: { onClose?: () => void }) {
         <Lock size={13} /> Plaćate tek kada preuzmete paket
       </div>
 
+      <Field label="Ime i prezime" placeholder="npr. Emir Hadžić" autoComplete="name"
+        value={fields.ime} error={errors.ime} onChange={(v) => set("ime", v)} />
+      <Field label="Adresa dostave" placeholder="npr. Titova 12" autoComplete="street-address"
+        value={fields.adresa} error={errors.adresa} onChange={(v) => set("adresa", v)} />
       <div className="mk-grid">
-        <Field label="Ime" placeholder="Emir" autoComplete="given-name"
-          value={fields.ime} error={errors.ime} onChange={(v) => set("ime", v)} />
-        <Field label="Prezime" placeholder="Hadžić" autoComplete="family-name"
-          value={fields.prezime} error={errors.prezime} onChange={(v) => set("prezime", v)} />
+        <Field label="Poštanski broj" placeholder="npr. 71000" autoComplete="postal-code" inputMode="numeric"
+          value={fields.postanski} error={errors.postanski}
+          onChange={(v) => set("postanski", v.replace(/\D/g, "").slice(0, 5))} />
+        <Field label="Grad" placeholder="npr. Sarajevo" autoComplete="address-level2"
+          value={fields.grad} error={errors.grad} onChange={(v) => set("grad", v)} />
       </div>
       <Field label="Broj telefona" type="tel" placeholder="061 234 567" autoComplete="tel" inputMode="tel"
         value={fields.telefon} error={errors.telefon} onChange={(v) => set("telefon", v)} />
-      <div className="mk-grid">
-        <Field label="Grad" placeholder="Sarajevo" autoComplete="address-level2"
-          value={fields.grad} error={errors.grad} onChange={(v) => set("grad", v)} />
-        <Field label="Poštanski broj" placeholder="71000" autoComplete="postal-code" inputMode="numeric"
-          value={fields.postanski} error={errors.postanski}
-          onChange={(v) => set("postanski", v.replace(/\D/g, "").slice(0, 5))} />
-      </div>
-      <Field label="Adresa" placeholder="Ulica i broj" autoComplete="street-address"
-        value={fields.adresa} error={errors.adresa} onChange={(v) => set("adresa", v)} />
 
       {/* Gift upsell */}
       <button type="button" onClick={toggleGift} aria-pressed={gift} className="mk-gift" data-on={gift ? "1" : undefined}>
