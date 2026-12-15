@@ -5,9 +5,9 @@ import { sendCAPIEvent, getClientIP, getClientUA, getFbc, getFbp } from "@/lib/m
 import { guardCustomerOrder } from "@/lib/order-guard";
 import { stampIp } from "@/lib/order-ip";
 
-const UNIT_PRICE = 79.9;
+const UNIT_PRICE = 84.9;
 const GIFT_PRICE = 5;
-const DELIVERY   = 10;
+const DELIVERY   = 0;
 const PRODUCT    = "Makita Aku Brusilica";
 const CONTENT_ID = "makita-aku-brusilica";
 const ACCENT     = "#00838F";
@@ -154,7 +154,7 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding:7px 0;color:#888;font-size:14px;width:160px;">Proizvod</td><td style="padding:7px 0;font-weight:600;font-size:14px;color:#0A0A0A;">${PRODUCT}</td></tr>
       <tr><td style="padding:7px 0;color:#888;font-size:14px;">Cijena</td><td style="padding:7px 0;font-weight:600;font-size:14px;color:#0A0A0A;">${fmtKM(UNIT_PRICE)}</td></tr>
       ${gift ? `<tr><td style="padding:7px 0;color:#888;font-size:14px;">🎁 Poklon iznenađenja</td><td style="padding:7px 0;font-weight:700;font-size:14px;color:${ACCENT};">DA · +${fmtKM(GIFT_PRICE)}</td></tr>` : ""}
-      <tr><td style="padding:7px 0;color:#888;font-size:14px;">Dostava</td><td style="padding:7px 0;font-weight:600;font-size:14px;color:#0A0A0A;">${fmtKM(DELIVERY)}</td></tr>
+      <tr><td style="padding:7px 0;color:#888;font-size:14px;">Dostava</td><td style="padding:7px 0;font-weight:600;font-size:14px;color:#0A0A0A;">Besplatna</td></tr>
       <tr style="border-top:2px solid #F0F0F0;">
         <td style="padding:14px 0 0;color:#0A0A0A;font-size:15px;font-weight:700;">Ukupno (pouzeće)</td>
         <td style="padding:14px 0 0;color:${ACCENT};font-size:20px;font-weight:800;">${fmtKM(ukupno)}</td>
@@ -162,7 +162,7 @@ export async function POST(request: NextRequest) {
     </table>
   </div>
   <div style="background:#F9F9F9;padding:20px 40px;border-top:1px solid #F0F0F0;">
-    <p style="font-size:12px;color:#aaa;margin:0;">Plaćanje pouzećem · Dostava 10 KM · 1 do 3 radna dana</p>
+    <p style="font-size:12px;color:#aaa;margin:0;">Plaćanje pouzećem · Besplatna dostava · 1 do 3 radna dana</p>
   </div>
 </div>`,
       });

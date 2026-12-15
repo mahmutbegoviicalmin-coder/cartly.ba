@@ -13,7 +13,7 @@ import SalesToast from "./SalesToast";
 import { useCountdown } from "./useCountdown";
 import {
   INK, INK2, MUTED, SOFT, BG, PAGE, WHITE, LINE, TEAL, TEAL_T, SALE, STAR, F,
-  PRODUCT, CONTENT_ID, UNIT_PRICE, OLD_PRICE, DELIVERY, IMG, fmt,
+  PRODUCT, CONTENT_ID, UNIT_PRICE, OLD_PRICE, IMG, fmt,
 } from "./theme";
 
 // ── Content ────────────────────────────────────────────────────────────────
@@ -112,7 +112,7 @@ const DISTRIBUTION = [
 
 const FAQ = [
   { q: "Kako plaćam?", a: "Plaćate gotovinom kuriru u trenutku preuzimanja paketa. Nema plaćanja unaprijed niti kartice." },
-  { q: "Koliko traje dostava i koliko košta?", a: "Dostava na cijelu BiH košta 10 KM i traje 1 do 2 radna dana. Narudžbe pristigle vikendom šaljemo u ponedjeljak, jer brza pošta vikendom ne radi." },
+  { q: "Koliko traje dostava i koliko košta?", a: "Dostava je besplatna na cijelu BiH i traje 1 do 2 radna dana. Narudžbe pristigle vikendom šaljemo u ponedjeljak, jer brza pošta vikendom ne radi." },
   { q: "Šta je potenciometar i zašto mi treba?", a: "To je točkić za regulaciju brzine. Nižim obrtajima polirate i brusite osjetljive materijale, višim brzo režete metal, kamen i beton." },
   { q: "Šta je poklon iznenađenja?", a: "Za samo 5 KM uz narudžbu dobijate koristan dodatak za radionicu, spakovan u isti paket. Opciju birate u formi za narudžbu." },
   { q: "Imam li garanciju i pravo na povrat?", a: "Da. Imate 14 dana za povrat ako niste zadovoljni, kao i garanciju na ispravnost uređaja." },
@@ -213,7 +213,7 @@ export default function MakitaClient() {
       {/* Announcement */}
       <div style={{ background: INK, color: WHITE, fontSize: 13, fontWeight: 500, textAlign: "center", padding: "10px 16px", letterSpacing: "-0.005em" }}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
-          <Truck size={15} strokeWidth={1.9} /> Dostava širom BiH<span className="mk-hide-sm">&nbsp;za 1 do 2 dana</span>
+          <Truck size={15} strokeWidth={1.9} /> Besplatna dostava<span className="mk-hide-sm">&nbsp;na cijelu BiH</span>
           <span style={{ opacity: 0.35 }}>·</span> Plaćanje pouzećem
         </span>
       </div>
@@ -288,7 +288,7 @@ export default function MakitaClient() {
                 </div>
               </div>
               <div style={{ fontSize: 13, fontWeight: 600, color: TEAL, background: TEAL_T, padding: "6px 12px", borderRadius: 999, display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <Truck size={14} /> + dostava {fmt(DELIVERY)}
+                <Truck size={14} /> Dostava besplatna
               </div>
             </div>
 
@@ -318,7 +318,7 @@ export default function MakitaClient() {
 
           <div className="mk-trust">
             {[
-              { Icon: Truck,     t: "Dostava širom BiH", d: "1 do 2 radna dana" },
+              { Icon: Truck,     t: "Besplatna dostava", d: "1 do 2 radna dana" },
               { Icon: Banknote,  t: "Pouzećem",          d: "Platite kuriru" },
               { Icon: RotateCcw, t: "Povrat 14 dana",    d: "Bez rizika" },
             ].map(({ Icon, t, d }) => (
@@ -408,7 +408,7 @@ export default function MakitaClient() {
 
             <div className="mk-order-trust">
               {[
-                { Icon: Truck,     t: "Dostava 10 KM",     d: "Cijela BiH, 1 do 3 dana" },
+                { Icon: Truck,     t: "Besplatna dostava", d: "Cijela BiH, 1 do 3 dana" },
                 { Icon: Banknote,  t: "Plaćanje pouzećem", d: "Platite kuriru pri preuzimanju" },
                 { Icon: RotateCcw, t: "Povrat 14 dana",    d: "Bez rizika za vas" },
               ].map(({ Icon, t, d }) => (
@@ -443,7 +443,7 @@ export default function MakitaClient() {
             { Icon: Star,  v: "4,9/5",  l: "Prosječna ocjena" },
             { Icon: Users, v: "3.700+", l: "Zadovoljnih kupaca" },
             { Icon: Clock, v: "24h",    l: "Slanje paketa" },
-            { Icon: Truck, v: "1–2 dana", l: "Dostava širom BiH" },
+            { Icon: Truck, v: "0 KM",   l: "Cijena dostave" },
           ].map(({ Icon, v, l }) => (
             <div key={l} className="mk-stat">
               <span className="mk-stat-icon"><Icon size={22} strokeWidth={1.8} /></span>
