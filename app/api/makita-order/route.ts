@@ -107,6 +107,7 @@ export async function POST(request: NextRequest) {
       lastName:    prezime,
       city:        grad,
       country:     "ba",
+      zip:         postanski || undefined,
       sourceUrl:   typeof sourceUrl === "string" ? sourceUrl.slice(0, 500) : undefined,
       ip:          getClientIP(request),
       userAgent:   getClientUA(request),

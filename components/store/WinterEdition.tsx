@@ -10,6 +10,8 @@ import { usePathname } from "next/navigation";
 
 const CTA_TEXT = /naru[cč]i|po[sš]alji narud|potvrdi narud|kupi(te)? sada/i;
 const SKIP = ["/admin", "/dobavljac", "/api"];
+// Product pages where the snow cap covered the order button and looked broken.
+const SKIP_EXACT = ["/makita-brusilica"];
 
 function tagButtons(root: ParentNode) {
   root.querySelectorAll<HTMLElement>("button, a, [role='button']").forEach((el) => {
@@ -27,7 +29,7 @@ function tagButtons(root: ParentNode) {
 
 export function WinterEdition() {
   const path = usePathname() || "/";
-  const off = SKIP.some((p) => path.startsWith(p));
+  const off = SKIP.some((p) => path.startsWith(p)) || SKIP_EXACT.includes(path);
 
   useEffect(() => {
     if (off) return;

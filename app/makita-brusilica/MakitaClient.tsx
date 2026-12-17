@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Star, Truck, Banknote, RotateCcw, ShieldCheck, Gauge, Zap, BatteryFull, Disc3,
-  Hand, Package, Clock, Eye, ArrowRight, ChevronDown, BadgeCheck, Gift, Flame, Cog, Briefcase, Wrench, Timer, Users,
+  Hand, ArrowRight, ChevronDown, BadgeCheck, Gift, Flame, Cog, Briefcase,
 } from "lucide-react";
 import { event } from "@/lib/fbpixel";
 import SmartImage from "./SmartImage";
 import OrderForm from "./OrderForm";
 import SalesToast from "./SalesToast";
-import { useCountdown } from "./useCountdown";
+import { useShipping, useOrdersToday } from "./useShipping";
 import {
   INK, INK2, MUTED, SOFT, BG, PAGE, WHITE, LINE, TEAL, TEAL_T, SALE, STAR, F,
   PRODUCT, CONTENT_ID, UNIT_PRICE, OLD_PRICE, IMG, fmt,
@@ -33,46 +33,6 @@ const HERO_POINTS = [
   { Icon: BatteryFull, text: "2 baterije i punjač u kompletu" },
 ];
 
-const FEATURES = [
-  {
-    Icon: Gauge, eyebrow: "Potenciometar", title: "Brzina tačno onakva kakva vam treba.",
-    body: "Točkićem birate obrtaje: nisko za fino poliranje i inox, visoko za rezanje metala i betona. Bez pregrijavanja i bez pucanja diskova.",
-    img: IMG.top, label: "Potenciometar",
-    points: [
-      { Icon: Disc3,  t: "Poliranje i inox" },
-      { Icon: Flame,  t: "Bez pregrijavanja" },
-      { Icon: Wrench, t: "Rezanje metala" },
-    ],
-  },
-  {
-    Icon: Zap, eyebrow: "Brushless motor", title: "Snaga kabla. Sloboda baterije.",
-    body: "Motor bez četkica daje više obrtnog momenta, radi hladnije i traje godinama. Nema ugljenih četkica za mijenjanje.",
-    img: IMG.side, label: "Brushless motor",
-    points: [
-      { Icon: Zap,         t: "Više obrtnog momenta" },
-      { Icon: Timer,       t: "Duži vijek motora" },
-      { Icon: ShieldCheck, t: "Bez četkica za zamjenu" },
-    ],
-  },
-  {
-    Icon: BatteryFull, eyebrow: "Dvije baterije", title: "Dok jedna radi, druga se puni.",
-    body: "Dvije baterije od 5.0 Ah i brzi punjač. Rad bez pauze cijeli dan, a indikator na bateriji pokazuje koliko energije je ostalo.",
-    img: IMG.kit, label: "Baterije i punjač",
-    points: [
-      { Icon: BatteryFull, t: "2× 5.0 Ah" },
-      { Icon: Zap,         t: "Brzi punjač" },
-      { Icon: Gauge,       t: "Indikator napunjenosti" },
-    ],
-  },
-];
-
-const BENTO = [
-  { Icon: Disc3,       title: "Disk 125 mm",        body: "Standardni diskovi iz svake prodavnice." },
-  { Icon: Hand,        title: "Ergonomski grip",    body: "Gumirana drška i bočni rukohvat." },
-  { Icon: ShieldCheck, title: "Zaštitni štitnik",   body: "Podesiv štitnik diska za siguran rad." },
-  { Icon: Package,     title: "Kofer za nošenje",   body: "Sve uredno složeno na jednom mjestu." },
-];
-
 const IN_BOX: { Icon: typeof Star; title: string; desc: string }[] = [
   { Icon: Gauge,       title: "Aku brusilica sa potenciometrom", desc: "Brushless motor, regulacija brzine" },
   { Icon: BatteryFull, title: "2× baterija 5.0 Ah",             desc: "Li-ion sa indikatorom napunjenosti" },
@@ -84,15 +44,6 @@ const IN_BOX: { Icon: typeof Star; title: string; desc: string }[] = [
   { Icon: Briefcase,   title: "Čvrsti kofer",                   desc: "Sve složeno na jednom mjestu" },
 ];
 
-const SPECS: [string, string][] = [
-  ["Tip motora",        "Brushless (bez četkica)"],
-  ["Regulacija brzine", "Potenciometar, više stepeni"],
-  ["Prečnik diska",     "125 mm"],
-  ["Baterije",          "2× Li-ion 5.0 Ah"],
-  ["Punjač",            "Brzi punjač sa LED indikatorom"],
-  ["Pakovanje",         "Kofer sa kompletnom opremom"],
-];
-
 const REVIEWS = [
   { name: "Emir H.",    city: "Tuzla",     stars: 5, date: "prije 2 dana",   text: "Ovo je bolja kupovina nego što sam očekivao. Potenciometar je pun pogodak, na inoxu spustim brzinu i nema plavljenja. Baterije drže cijelo poslijepodne." },
   { name: "Damir K.",   city: "Zenica",    stars: 5, date: "prije 4 dana",   text: "Radim limarske poslove i ovo mi je sad glavna brusilica. Snaga je ozbiljna, a nema kabla da se plete po skeli. Preporuka." },
@@ -102,18 +53,9 @@ const REVIEWS = [
   { name: "Haris Č.",   city: "Travnik",   stars: 5, date: "prije 3 sedmice", text: "Kupio drugu, prvu sam dao bratu. Dovoljno govori. Dvije baterije su zlata vrijedne." },
 ];
 
-const DISTRIBUTION = [
-  { stars: 5, pct: 92 },
-  { stars: 4, pct: 6 },
-  { stars: 3, pct: 1 },
-  { stars: 2, pct: 1 },
-  { stars: 1, pct: 0 },
-];
-
 const FAQ = [
   { q: "Kako plaćam?", a: "Plaćate gotovinom kuriru u trenutku preuzimanja paketa. Nema plaćanja unaprijed niti kartice." },
   { q: "Koliko traje dostava i koliko košta?", a: "Dostava je besplatna na cijelu BiH i traje 1 do 2 radna dana. Narudžbe pristigle vikendom šaljemo u ponedjeljak, jer brza pošta vikendom ne radi." },
-  { q: "Šta je potenciometar i zašto mi treba?", a: "To je točkić za regulaciju brzine. Nižim obrtajima polirate i brusite osjetljive materijale, višim brzo režete metal, kamen i beton." },
   { q: "Šta je poklon iznenađenja?", a: "Za samo 5 KM uz narudžbu dobijate koristan dodatak za radionicu, spakovan u isti paket. Opciju birate u formi za narudžbu." },
   { q: "Imam li garanciju i pravo na povrat?", a: "Da. Imate 14 dana za povrat ako niste zadovoljni, kao i garanciju na ispravnost uređaja." },
 ];
@@ -136,45 +78,43 @@ const fadeUp = {
   transition:  { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
 };
 
-function Countdown({ dark }: { dark?: boolean }) {
-  const t = useCountdown();
-  const cells: [string, string][] = [
-    [t?.d ?? "--", "dana"],
-    [t?.h ?? "--", "sati"],
-    [t?.m ?? "--", "min"],
-    [t?.s ?? "--", "sek"],
-  ];
+/** Real shipping deadline: before the cutoff a live countdown to "šaljemo danas". */
+function ShipBox({ compact }: { compact?: boolean }) {
+  const ship = useShipping();
+  const box: React.CSSProperties = {
+    display: "flex", alignItems: "center", gap: 12, padding: compact ? "12px 14px" : "14px 16px",
+    borderRadius: 16, background: "rgba(215,0,21,0.06)", border: "1px solid rgba(215,0,21,0.18)",
+  };
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-      {cells.map(([v, l], i) => (
-        <div key={l} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <div style={{
-            minWidth: 44, padding: "8px 5px 6px", borderRadius: 12, textAlign: "center",
-            background: dark ? "rgba(255,255,255,0.1)" : WHITE,
-            border: dark ? "1px solid rgba(255,255,255,0.12)" : `1px solid ${LINE}`,
-          }}>
-            <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em", color: dark ? WHITE : INK, fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>{v}</div>
-            <div style={{ fontSize: 10, fontWeight: 500, color: dark ? "rgba(255,255,255,0.55)" : SOFT, marginTop: 4, textTransform: "uppercase", letterSpacing: "0.06em" }}>{l}</div>
-          </div>
-          {i < cells.length - 1 && <span style={{ fontSize: 18, fontWeight: 600, color: dark ? "rgba(255,255,255,0.4)" : SOFT }}>:</span>}
-        </div>
-      ))}
+    <div style={box}>
+      <span style={{ width: 38, height: 38, borderRadius: 12, background: SALE, color: WHITE, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+        <Truck size={19} strokeWidth={2} />
+      </span>
+      <div style={{ fontSize: 14, lineHeight: 1.4, color: INK }}>
+        {!ship && <strong style={{ fontWeight: 600 }}>Paket šaljemo svaki radni dan.</strong>}
+        {ship?.kind === "today" && (
+          <>
+            Naruči u sljedećih{" "}
+            <strong style={{ color: SALE, fontVariantNumeric: "tabular-nums" }}>
+              {ship.h}h {ship.m}min {ship.s}s
+            </strong>
+            <span style={{ display: "block", fontWeight: 600 }}>i paket šaljemo još danas.</span>
+          </>
+        )}
+        {ship?.kind === "tomorrow" && (
+          <>
+            <strong style={{ fontWeight: 600 }}>Naruči večeras, paket kreće sutra ujutro.</strong>
+            <span style={{ display: "block", color: MUTED }}>Stiže za 1 do 2 radna dana.</span>
+          </>
+        )}
+        {ship?.kind === "monday" && (
+          <>
+            <strong style={{ fontWeight: 600 }}>Naruči sada, paket kreće prvi u ponedjeljak.</strong>
+            <span style={{ display: "block", color: MUTED }}>Narudžbe šaljemo redom kako stižu.</span>
+          </>
+        )}
+      </div>
     </div>
-  );
-}
-
-function InlineTimer() {
-  const t = useCountdown();
-  return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontVariantNumeric: "tabular-nums" }}>
-      {t && <span style={{ fontWeight: 700, color: INK, marginRight: 2 }}>{t.d} {t.d === "1" ? "dan" : "dana"}</span>}
-      {[t?.h ?? "--", t?.m ?? "--", t?.s ?? "--"].map((v, i) => (
-        <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-          <span style={{ minWidth: 36, padding: "6px 0", textAlign: "center", borderRadius: 10, background: INK, color: WHITE, fontSize: 16, fontWeight: 600 }}>{v}</span>
-          {i < 2 && <span style={{ fontWeight: 600, color: SOFT }}>:</span>}
-        </span>
-      ))}
-    </span>
   );
 }
 
@@ -182,16 +122,7 @@ function InlineTimer() {
 export default function MakitaClient() {
   const [active,  setActive]  = useState(0);
   const [faq,     setFaq]     = useState<number | null>(0);
-  const [viewers, setViewers] = useState(27);
-  const [stock,   setStock]   = useState(9);
-  useEffect(() => {
-    setViewers(19 + Math.floor(Math.random() * 18));
-    setStock(6 + Math.floor(Math.random() * 6));
-    const id = setInterval(() => {
-      setViewers((v) => Math.max(14, Math.min(48, v + Math.round((Math.random() - 0.45) * 4))));
-    }, 5000);
-    return () => clearInterval(id);
-  }, []);
+  const today = useOrdersToday();
 
   function scrollToForm() {
     event("AddToCart", {
@@ -225,7 +156,6 @@ export default function MakitaClient() {
           <div style={{ position: "relative" }}>
             <SmartImage key={active} src={GALLERY[active].src} alt={PRODUCT} label={GALLERY[active].label} radius={28} eager={active === 0} />
             <div style={{ position: "absolute", top: 16, left: 16, display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <span className="mk-pill" style={{ background: SALE, color: WHITE }}>-{PERCENT}%</span>
               <span className="mk-pill" style={{ background: "rgba(255,255,255,0.9)", color: INK, backdropFilter: "blur(8px)" }}>
                 <Flame size={13} color={SALE} /> Najprodavanije
               </span>
@@ -257,12 +187,34 @@ export default function MakitaClient() {
 
           <h1 className="mk-h1">
             Makita aku brusilica
-            <span style={{ display: "block", color: MUTED, fontWeight: 500 }}>sa potenciometrom.</span>
+            <span style={{ display: "block", color: MUTED, fontWeight: 500, fontSize: "0.52em", letterSpacing: "-0.02em", marginTop: 8 }}>
+              Komplet: 2 baterije 5.0 Ah + punjač + kofer
+            </span>
           </h1>
 
-          <p style={{ margin: 0, fontSize: 17, lineHeight: 1.5, color: INK2, maxWidth: 480 }}>
-            Profesionalna snaga bez kabla. Regulišite brzinu za svaki materijal i radite cijeli dan sa dvije baterije.
-          </p>
+          {/* Price */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
+              <span style={{ fontSize: 46, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1 }}>{fmt(UNIT_PRICE)}</span>
+              <span style={{ fontSize: 18, color: SOFT, textDecoration: "line-through" }}>{fmt(OLD_PRICE)}</span>
+              <span className="mk-pill" style={{ background: SALE, color: WHITE }}>-{PERCENT}%</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 600, color: TEAL }}>
+              <Banknote size={17} strokeWidth={2} /> Ne plaćate ništa unaprijed. Platite kuriru kad preuzmete paket.
+            </div>
+          </div>
+
+          <ShipBox />
+
+          <button type="button" className="mk-btn mk-btn-lg mk-btn-cta" onClick={scrollToForm}>
+            Naruči, plaćam pouzećem <ArrowRight size={19} strokeWidth={2.2} />
+          </button>
+
+          {today !== null && today >= 2 && (
+            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: INK2, marginTop: -8 }}>
+              <span className="mk-dot" /> Danas naručeno: <strong style={{ fontWeight: 600 }}>{today} kom</strong>
+            </div>
+          )}
 
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
             {HERO_POINTS.map(({ Icon, text }) => (
@@ -274,47 +226,6 @@ export default function MakitaClient() {
               </li>
             ))}
           </ul>
-
-          {/* Price card */}
-          <div className="mk-card" style={{ padding: 20, display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-              <div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-                  <span style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1 }}>{fmt(UNIT_PRICE)}</span>
-                  <span style={{ fontSize: 17, color: SOFT, textDecoration: "line-through" }}>{fmt(OLD_PRICE)}</span>
-                </div>
-                <div style={{ marginTop: 8, fontSize: 14, fontWeight: 600, color: SALE }}>
-                  Uštedite {fmt(SAVING)} danas
-                </div>
-              </div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: TEAL, background: TEAL_T, padding: "6px 12px", borderRadius: 999, display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <Truck size={14} /> Dostava besplatna
-              </div>
-            </div>
-
-            <div style={{ height: 1, background: LINE }} />
-
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: INK }}>
-                <Clock size={16} color={SALE} /> Black December cijena ističe za
-              </div>
-              <Countdown />
-            </div>
-          </div>
-
-          <button type="button" className="mk-btn mk-btn-lg" onClick={scrollToForm}>
-            Naruči odmah <ArrowRight size={19} strokeWidth={2.2} />
-          </button>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: INK2 }}>
-              <span className="mk-dot" /> Na stanju još <strong style={{ fontWeight: 600 }}>{stock} kom</strong> po akcijskoj cijeni
-            </div>
-            <div className="mk-stock"><span style={{ width: `${Math.min(100, stock * 7)}%` }} /></div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: MUTED }}>
-              <Eye size={14} /> {viewers} osoba trenutno gleda ovaj proizvod
-            </div>
-          </div>
 
           <div className="mk-trust">
             {[
@@ -385,12 +296,7 @@ export default function MakitaClient() {
               </span>
             </div>
 
-            <div className="mk-order-timer">
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600 }}>
-                <Clock size={16} color={SALE} /> Black December ističe za
-              </span>
-              <InlineTimer />
-            </div>
+            <ShipBox compact />
 
             <div>
               <div style={{ fontSize: 12, fontWeight: 600, color: MUTED, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>U paketu</div>
@@ -436,79 +342,16 @@ export default function MakitaClient() {
         </motion.div>
       </section>
 
-      {/* ── STATS STRIP ──────────────────────────────────────────────── */}
-      <section className="mk-wrap" style={{ paddingTop: 8, paddingBottom: 8 }}>
-        <div className="mk-stats">
-          {[
-            { Icon: Star,  v: "4,9/5",  l: "Prosječna ocjena" },
-            { Icon: Users, v: "3.700+", l: "Zadovoljnih kupaca" },
-            { Icon: Clock, v: "24h",    l: "Slanje paketa" },
-            { Icon: Truck, v: "0 KM",   l: "Cijena dostave" },
-          ].map(({ Icon, v, l }) => (
-            <div key={l} className="mk-stat">
-              <span className="mk-stat-icon"><Icon size={22} strokeWidth={1.8} /></span>
-              <div>
-                <div style={{ fontSize: "clamp(24px, 3.4vw, 30px)", fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1.1 }}>{v}</div>
-                <div style={{ fontSize: 13, color: MUTED, marginTop: 3 }}>{l}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── FEATURES ─────────────────────────────────────────────────── */}
+      {/* ── WHAT YOU GET ───────────────────────────────────────────── */}
       <section className="mk-wrap mk-section">
-        <motion.div {...fadeUp} style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 56px" }}>
-          <div className="mk-eyebrow">Zašto baš ova brusilica</div>
-          <h2 className="mk-h2">Jedan alat. Svaki materijal.</h2>
-          <p className="mk-lead">Od finog poliranja do rezanja betona, bez mijenjanja mašine i bez traženja utičnice.</p>
-        </motion.div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          {FEATURES.map((f, i) => (
-            <motion.div key={f.title} {...fadeUp} className="mk-feature" data-flip={i % 2 ? "1" : undefined}>
-              <div className="mk-feature-media">
-                <SmartImage src={f.img} alt={f.title} label={f.label} ratio="1 / 1" radius={22} fit="contain" bg="#FFFFFF" />
-              </div>
-              <div className="mk-feature-copy">
-                <span style={{ width: 44, height: 44, borderRadius: 14, background: TEAL_T, color: TEAL, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <f.Icon size={22} strokeWidth={1.8} />
-                </span>
-                <div className="mk-eyebrow" style={{ marginTop: 18 }}>{f.eyebrow}</div>
-                <h3 className="mk-h3">{f.title}</h3>
-                <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: MUTED }}>{f.body}</p>
-                <div className="mk-points">
-                  {f.points.map(({ Icon, t }) => (
-                    <div key={t} className="mk-point">
-                      <Icon size={20} strokeWidth={1.7} color={TEAL} />
-                      <span>{t}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mk-bento">
-          {BENTO.map(({ Icon, title, body }) => (
-            <motion.div key={title} {...fadeUp} className="mk-card" style={{ padding: 24 }}>
-              <Icon size={24} strokeWidth={1.6} color={TEAL} />
-              <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 16 }}>{title}</div>
-              <div style={{ fontSize: 14, color: MUTED, marginTop: 6, lineHeight: 1.5 }}>{body}</div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── IN THE BOX + SPECS ───────────────────────────────────────── */}
-      <section className="mk-wrap mk-section">
-        <div className="mk-two">
-          <motion.div {...fadeUp} className="mk-card" style={{ padding: 28 }}>
-            <div className="mk-eyebrow">Šta dolazi u koferu</div>
-            <h3 className="mk-h3" style={{ marginBottom: 20 }}>Sve što vam treba, odmah spremno za rad.</h3>
-            <SmartImage src={IMG.exploded} alt="Dijelovi brusilice: drška, štitnik, disk i prirubnice" label="Dijelovi" ratio="1 / 1" radius={18} />
-            <div className="mk-box-grid">
+        <motion.div {...fadeUp} className="mk-card mk-get">
+          <div className="mk-get-media">
+            <SmartImage src={IMG.kit} alt="Brusilica sa 2 baterije, punjačem i koferom" label="Komplet" ratio="1 / 1" radius={20} fit="contain" bg="#FFFFFF" />
+          </div>
+          <div>
+            <div className="mk-eyebrow">Šta dobijate za {fmt(UNIT_PRICE)}</div>
+            <h2 className="mk-h3" style={{ marginBottom: 20 }}>Sve u koferu, spremno za rad odmah.</h2>
+            <div className="mk-box-grid" style={{ marginTop: 0 }}>
               {IN_BOX.map(({ Icon, title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                   <span style={{ width: 36, height: 36, borderRadius: 11, background: TEAL_T, color: TEAL, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
@@ -521,29 +364,14 @@ export default function MakitaClient() {
                 </div>
               ))}
             </div>
-          </motion.div>
-
-          <motion.div {...fadeUp} className="mk-card" style={{ padding: 28 }}>
-            <div className="mk-eyebrow">Specifikacije</div>
-            <h3 className="mk-h3" style={{ marginBottom: 20 }}>Tehnički detalji.</h3>
-            <SmartImage src={IMG.kit} alt="Brusilica sa baterijama, punjačem i koferom" label="Komplet" ratio="1 / 1" radius={18} />
-            <div style={{ height: 8 }} />
-            <div>
-              {SPECS.map(([k, v], i) => (
-                <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "15px 0", borderTop: i ? `1px solid ${LINE}` : "none", fontSize: 15 }}>
-                  <span style={{ color: MUTED }}>{k}</span>
-                  <span style={{ fontWeight: 500, textAlign: "right" }}>{v}</span>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: 18, padding: 18, borderRadius: 18, background: TEAL_T, display: "flex", gap: 14, alignItems: "center" }}>
-              <Gift size={26} color={TEAL} strokeWidth={1.7} style={{ flexShrink: 0 }} />
+            <div style={{ marginTop: 22, padding: 16, borderRadius: 16, background: TEAL_T, display: "flex", gap: 12, alignItems: "center" }}>
+              <Gift size={24} color={TEAL} strokeWidth={1.7} style={{ flexShrink: 0 }} />
               <div style={{ fontSize: 14, lineHeight: 1.5, color: INK2 }}>
                 <strong style={{ color: INK, fontWeight: 600 }}>Poklon iznenađenja za samo 5 KM.</strong> Dodajte ga u narudžbi i stiže u istom paketu.
               </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* ── REVIEWS ──────────────────────────────────────────────────── */}
@@ -554,23 +382,10 @@ export default function MakitaClient() {
             <h2 className="mk-h2">Majstori su rekli svoje.</h2>
           </motion.div>
 
-          <div className="mk-reviews-top">
-            <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 72, fontWeight: 600, letterSpacing: "-0.05em", lineHeight: 1 }}>4,9</div>
-              <div style={{ marginTop: 10 }}><Stars size={20} /></div>
-              <div style={{ fontSize: 14, color: MUTED, marginTop: 8 }}>na osnovu 1.284 recenzije</div>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: 1, maxWidth: 420, width: "100%" }}>
-              {DISTRIBUTION.map(({ stars, pct }) => (
-                <div key={stars} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 13, color: MUTED }}>
-                  <span style={{ width: 12 }}>{stars}</span>
-                  <div style={{ flex: 1, height: 6, borderRadius: 3, background: BG, overflow: "hidden" }}>
-                    <div style={{ width: `${pct}%`, height: "100%", background: INK, borderRadius: 3 }} />
-                  </div>
-                  <span style={{ width: 34, textAlign: "right" }}>{pct}%</span>
-                </div>
-              ))}
-            </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, marginBottom: 32 }}>
+            <Stars size={18} />
+            <span style={{ fontSize: 16, fontWeight: 600 }}>4,9</span>
+            <span style={{ fontSize: 14, color: MUTED }}>· 1.284 recenzije</span>
           </div>
 
           <div className="mk-review-grid">
@@ -631,6 +446,13 @@ export default function MakitaClient() {
             );
           })}
         </div>
+
+        <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 12 }}>
+          <ShipBox compact />
+          <button type="button" className="mk-btn mk-btn-lg mk-btn-cta" onClick={scrollToForm}>
+            Naruči, plaćam pouzećem <ArrowRight size={19} strokeWidth={2.2} />
+          </button>
+        </div>
       </section>
 
       <SalesToast />
@@ -656,6 +478,11 @@ const CSS = `
 .mk-thumb[data-on] { border-color: ${INK}; opacity: 1; }
 .mk-thumb:hover { opacity: 1; }
 .mk-buy { display: flex; flex-direction: column; gap: 22px; }
+@media (max-width: 900px) {
+  .mk-buy { gap: 16px; }
+  .mk-thumbs { grid-template-columns: repeat(4, 58px); gap: 8px; }
+  .mk-h1 { font-size: 32px; }
+}
 
 .mk-h1 { margin: 0; font-size: clamp(36px, 5.2vw, 56px); line-height: 1.04; font-weight: 600; letter-spacing: -0.045em; }
 .mk-h2 { margin: 0 0 14px; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.06; font-weight: 600; letter-spacing: -0.04em; }
@@ -676,6 +503,10 @@ const CSS = `
 .mk-btn:active { transform: scale(0.985); }
 .mk-btn:disabled { opacity: .75; cursor: not-allowed; transform: none; }
 .mk-btn-lg { padding: 19px 24px; font-size: 18px; }
+.mk-btn-cta { background: ${SALE}; font-weight: 600; box-shadow: 0 10px 28px rgba(215,0,21,0.28); }
+.mk-btn-cta:hover { background: #B80012; box-shadow: 0 14px 34px rgba(215,0,21,0.34); }
+.mk-get { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center; padding: 24px; }
+@media (max-width: 900px) { .mk-get { grid-template-columns: 1fr; gap: 20px; padding: 16px; } }
 .mk-btn-light { background: ${WHITE}; color: ${INK}; max-width: 360px; }
 .mk-btn-light:hover { background: ${WHITE}; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
 

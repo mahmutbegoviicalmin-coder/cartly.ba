@@ -235,17 +235,21 @@ function usePageFormActive() {
 
 // ─── Pop-up ──────────────────────────────────────────────────────────────────
 
-type Fields = { ime: string; prezime: string; adresa: string; grad: string; postanski: string; telefon: string };
+type Fields = { ime: string; adresa: string; grad: string; postanski: string; telefon: string };
 type FieldKey = keyof Fields;
 
+const splitName = (full: string) => full.trim().split(/\s+/).filter(Boolean);
+
 const LABELS: Record<FieldKey, string> = {
-  ime: "Ime", prezime: "Prezime", adresa: "Adresa (ulica i broj)", grad: "Grad", postanski: "Poštanski broj", telefon: "Broj telefona",
+  ime: "Ime i prezime", adresa: "Adresa (ulica i broj)", grad: "Grad", postanski: "Poštanski broj", telefon: "Broj telefona",
 };
 
 function validate(f: Fields, cfg: QuickOrderConfig): Partial<Record<FieldKey, string>> {
   const e: Partial<Record<FieldKey, string>> = {};
-  if (!looksLikeRealName(f.ime)) e.ime = "Upišite svoje ime.";
-  if (!looksLikeRealName(f.prezime)) e.prezime = "Upišite svoje prezime.";
+  const [first, ...rest] = splitName(f.ime);
+  if (!looksLikeRealName(f.ime) || !first || !rest.length || !looksLikeRealName(rest.join(" "))) {
+    e.ime = "Upišite ime i prezime, npr. Mehmed Hodžić.";
+  }
   if (!looksLikeRealAddress(f.adresa)) e.adresa = "Upišite ulicu i kućni broj.";
   if (!looksLikeRealPlace(f.grad, 2)) e.grad = "Upišite grad ili mjesto.";
   if (cfg.requirePostal && !/^\d{5}$/.test(f.postanski.trim())) e.postanski = "Poštanski broj ima 5 cifara, npr. 71000.";
@@ -286,7 +290,7 @@ function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConf
   const { honeypot, protectionPayload } = useOrderProtection();
 
   const firstSize = cfg.sizes?.find(s => !s.soldOut)?.value ?? "";
-  const [fields, setFields] = useState<Fields>({ ime: "", prezime: "", adresa: "", grad: "", postanski: "", telefon: "" });
+  const [fields, setFields] = useState<Fields>({ ime: "", adresa: "", grad: "", postanski: "", telefon: "" });
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [size, setSize] = useState(cfg.sizes && cfg.sizes.length <= 4 ? firstSize : "");
   const [color, setColor] = useState(cfg.colors?.[0]?.value ?? "");
@@ -335,9 +339,11 @@ function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConf
     let externalId = "";
     try { externalId = localStorage.getItem("_crt_eid") || ""; } catch {}
 
+    // One "Ime i prezime" field; APIs still get ime + prezime separately.
+    const [imeFirst, ...prezimeParts] = splitName(fields.ime);
     const payload: Record<string, unknown> = {
-      ime: fields.ime.trim(),
-      prezime: fields.prezime.trim(),
+      ime: imeFirst,
+      prezime: prezimeParts.join(" "),
       adresa: fields.adresa.trim(),
       grad: fields.grad.trim(),
       telefon: fields.telefon.trim(),
@@ -365,7 +371,7 @@ function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConf
         return;
       }
       if (!json.duplicate) {
-        event("Purchase", { content_name: cfg.pixelName, content_ids: [cfg.pixelId], content_type: "product", value: subtotal + (gift ? GIFT_PRICE : 0), currency: "BAM", num_items: cfg.maxQty ? qty : 1 }, json.orderNumber);
+        event("Purchase", { content_name: cfg.pixelName, content_ids: gift ? [cfg.pixelId, `${cfg.pixelId}-poklon`] : [cfg.pixelId], content_type: "product", value: subtotal + (gift ? GIFT_PRICE : 0), currency: "BAM", num_items: cfg.maxQty ? qty : 1 }, json.orderNumber);
       }
       setDone(json.orderNumber || "");
     } catch {
@@ -411,7 +417,7 @@ function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConf
             <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#E8F7EE] text-[#15803D]">
               <Check size={44} strokeWidth={3} />
             </div>
-            <p className="mb-2 text-[19px] font-bold text-[#1D1D1F]">Hvala, {fields.ime.trim()}!</p>
+            <p className="mb-2 text-[19px] font-bold text-[#1D1D1F]">Hvala, {splitName(fields.ime)[0]}!</p>
             <p className="mb-5 text-[15.5px] leading-relaxed text-black/70">
               Narudžba je zaprimljena automatski, ne trebate čekati poziv.
               Paket stiže za 1–2 radna dana, a plaćate kad ga preuzmete.
@@ -460,8 +466,7 @@ function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConf
               )}
 
               <div className="mb-2 rounded-[20px] bg-white p-4">
-                {input("ime", { autoComplete: "given-name", placeholder: "npr. Mehmed" })}
-                {input("prezime", { autoComplete: "family-name", placeholder: "npr. Hodžić" })}
+                {input("ime", { autoComplete: "name", autoCapitalize: "words", placeholder: "npr. Mehmed Hodžić" })}
                 {input("adresa", { autoComplete: "street-address", placeholder: "npr. Titova 12" })}
                 {input("grad", { autoComplete: "address-level2", placeholder: "npr. Tuzla" })}
                 {cfg.requirePostal && input("postanski", { autoComplete: "postal-code", inputMode: "numeric", maxLength: 5, placeholder: "npr. 75000" })}

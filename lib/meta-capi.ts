@@ -4,6 +4,7 @@
  */
 import crypto from "crypto";
 import { NextRequest } from "next/server";
+import { normalizeBaPhone } from "@/lib/ba-phone";
 
 // ─── Hashing ─────────────────────────────────────────────────────────────────
 
@@ -16,6 +17,9 @@ function sha256(value: string): string {
  * Rules: strip non-digits → prefix 387 → SHA-256
  */
 function hashPhone(raw: string): string {
+  // Same normalizer as the order guard: handles "+387 061…", "00387…", two numbers in one field.
+  const national = normalizeBaPhone(raw);
+  if (national) return sha256("387" + national.slice(1));
   const digits = raw.replace(/\D/g, "");
   let normalized: string;
   if (digits.startsWith("387")) {
@@ -74,6 +78,7 @@ export interface CAPIOptions {
   lastName?:   string;
   city?:       string;
   country?:    string; // ISO-2, e.g. "ba"
+  zip?:        string; // postal code, e.g. "71000"
   sourceUrl?:  string;
   contentIds?: string[];
   numItems?:   number;
@@ -102,6 +107,7 @@ export async function sendCAPIEvent(opts: CAPIOptions): Promise<void> {
   if (opts.lastName)   userData.ln                  = sha256(opts.lastName);
   if (opts.city)       userData.ct                  = sha256(opts.city.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z]/g, ""));
   if (opts.country)    userData.country             = sha256(opts.country);
+  if (opts.zip)        userData.zp                  = sha256(opts.zip.replace(/\s+/g, ""));
 
   const payload: Record<string, unknown> = {
     data: [
