@@ -33,6 +33,8 @@ export type CatalogProduct = {
    * page. Leave it out when you don't know the real number: never guess.
    */
   stock?: number;
+  /** When this price really ends (ISO). Replaces the Black December countdown for this product. */
+  priceUntil?: string;
 };
 
 export const CATALOG: CatalogProduct[] = [
@@ -46,6 +48,7 @@ export const CATALOG: CatalogProduct[] = [
   { slug: "zirafa-brusilica",       name: "Žirafa brusilica za zidove",     short: "Teleskopska šipka, LED prsten, priključak za usisavač", category: "alati", price: 169.9, oldPrice: 269.9,  image: "/zirafa/heroslika.png",  keywords: "zirafa glet zid brusenje" },
   { slug: "makita-brusilica",       name: "Makita aku brusilica",           short: "Akumulatorska brusilica u kompletu",                   category: "alati", price: 84.9,  oldPrice: 199.9,  image: "/makita-brusilica/makita-1.jpg", keywords: "flex" },
   { slug: "makita-brusilica-1500w", name: "Makita brusilica 1500W",         short: "Električna brusilica 1500W",                           category: "alati", price: 57.9,  oldPrice: 124.9,  image: "/makita-1500w/hero.jpg",      keywords: "flex struja" },
+  { slug: "aparat-za-varenje",      name: "Milwaukee aparat za varenje",      short: "Inverter 20–300 A, kablovi, maska i četka",            category: "alati", price: 74.9,  oldPrice: 149.9,  image: "/aparat-za-varenje/komplet.webp", priceUntil: "2026-12-25T00:00:00+01:00", keywords: "varenje zavarivanje elektroda inverter mma aparat za varilac" },
   { slug: "masina-za-sisanje",      name: "Mašina za šišanje ovaca 1200W",  short: "Kofer, rezervni nož i mazivo",                         category: "alati", price: 89.9,  oldPrice: 169.9,  image: "/masina1.jpeg",               keywords: "ovce sisanje strizenje" },
   { slug: "celicna-cetka",          name: "Čelična četka za trimer",        short: "Uklanja korov i korijenje. 1+1 gratis",                category: "alati", price: 24.9,  oldPrice: 49.9,   image: "/celicnacetka.jpeg",  keywords: "trimer korov basta" },
 

@@ -130,6 +130,7 @@ const PRODUCT_MAP: Record<string, { label: string; tint: string; ink: string; Ic
   ZRF: { label: "Žirafa", tint: "rgba(100,210,255,0.14)", ink: "#64d2ff", Icon: MoveVertical },
   MKK: { label: "Makita 1500W", tint: "rgba(0,199,190,0.16)", ink: "#66d4cf", Icon: CircleDot },
   MKB: { label: "Makita brusilica", tint: "rgba(0,199,190,0.16)", ink: "#66d4cf", Icon: CircleDot },
+  VAR: { label: "Aparat za varenje", tint: "rgba(255,69,58,0.18)", ink: "#ff6961", Icon: Wrench },
   APP: { label: "AirPods Pro", tint: "rgba(255,255,255,0.08)", ink: "#f5f5f7", Icon: Headphones },
   MTP: { label: "Motorna pila", tint: "rgba(255,159,10,0.18)", ink: "#ff9f0a", Icon: Axe },
 };

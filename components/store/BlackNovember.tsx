@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { ArrowRight, BadgePercent, ChevronLeft, Percent, Truck } from "lucide-react";
 import { pad2, useBlackNovember } from "@/lib/campaign";
-import { MAX_DISCOUNT } from "@/lib/catalog";
+import { bySlug, MAX_DISCOUNT } from "@/lib/catalog";
 import { PageTheme, STORE_THEME, themeFor } from "@/lib/campaign-themes";
 
 /*
@@ -20,7 +20,7 @@ import { PageTheme, STORE_THEME, themeFor } from "@/lib/campaign-themes";
 const STRIP_H = 36;
 
 /** Product pages whose own header has no way back to the store. */
-const NEEDS_HOME = new Set(["makita-brusilica", "makita-brusilica-1500w", "prsluk-za-spasavanje"]);
+const NEEDS_HOME = new Set(["makita-brusilica", "makita-brusilica-1500w", "prsluk-za-spasavanje", "aparat-za-varenje"]);
 
 /**
  * Keeps product-page headers glued under the strip: --bn-h shrinks from the
@@ -81,9 +81,11 @@ export function CampaignBarGate() {
   const slug = path.split("/")[1] || "";
   const storePage = path === "/" || path.startsWith("/proizvodi") || path.startsWith("/admin") || path.startsWith("/dobavljac") || path.startsWith("/api");
   const needsHome = NEEDS_HOME.has(slug);
-  useStripOffset(!storePage && (bn.active || needsHome));
+  // A product with its own deadline must not show a second, longer countdown.
+  const campaign = bn.active && !bySlug(slug)?.priceUntil;
+  useStripOffset(!storePage && (campaign || needsHome));
   if (storePage) return null;
-  if (bn.active) return <BlackNovemberBar theme={themeFor(path)} home={needsHome} />;
+  if (campaign) return <BlackNovemberBar theme={themeFor(path)} home={needsHome} />;
   if (!needsHome) return null;
   return (
     <div id="bn-strip" className="flex items-center border-b border-black/[0.06] bg-white px-3" style={{ height: STRIP_H }}>

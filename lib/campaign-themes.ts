@@ -16,6 +16,7 @@ const THEMES: Record<string, PageTheme> = {
   "zirafa-brusilica":       { accent: "#DC2626", on: "#FFFFFF" },
   "makita-brusilica":       { accent: "#FF3B30", on: "#FFFFFF" },
   "makita-brusilica-1500w": { accent: "#FF3B30", on: "#FFFFFF" },
+  "aparat-za-varenje":      { accent: "#D70015", on: "#FFFFFF" },
   "masina-za-sisanje":      { accent: "#FF6B00", on: "#FFFFFF" },
   "celicna-cetka":          { accent: "#FF6B00", on: "#FFFFFF" },
   "radne-patike-aeox":      { accent: "#C14822", on: "#FFFFFF" },

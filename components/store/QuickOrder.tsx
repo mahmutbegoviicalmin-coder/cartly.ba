@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Gift, Minus, Plus, ShoppingBag, Truck, X } from "lucide-react";
-import { BLACK_NOVEMBER_END, pad2, useBlackNovember } from "@/lib/campaign";
+import { pad2, priceEnd, useCountdownTo } from "@/lib/campaign";
 import { bySlug, km } from "@/lib/catalog";
 import { themeFor } from "@/lib/campaign-themes";
 import { QuickOrderConfig, QuickVariant, quickOrderFor } from "@/lib/quick-order";
@@ -27,15 +27,16 @@ export const openQuickOrder = () => window.dispatchEvent(new Event(OPEN_EVENT));
 
 /** Length of the campaign the ring measures against (Black December = 30 days). */
 const CAMPAIGN_MS = 31 * 86_400_000;
+const DEAL_MS = 4 * 86_400_000; // products with their own, shorter deadline
 const SOON_MS = 48 * 3_600_000;
 
 // ─── Time + stock display ────────────────────────────────────────────────────
 
 /** Ring that empties as the campaign runs out. */
-function TimeRing({ size = 44, accent }: { size?: number; accent: string }) {
-  const bn = useBlackNovember();
-  const left = Math.max(0, BLACK_NOVEMBER_END - Date.now());
-  const frac = bn.mounted ? Math.min(1, left / CAMPAIGN_MS) : 1;
+function TimeRing({ size = 44, accent, end, span }: { size?: number; accent: string; end: number; span: number }) {
+  const bn = useCountdownTo(end);
+  const left = Math.max(0, end - Date.now());
+  const frac = bn.mounted ? Math.min(1, left / span) : 1;
   const r = size / 2 - 4;
   const c = 2 * Math.PI * r;
   return (
@@ -64,18 +65,19 @@ function StockDots({ stock, accent }: { stock: number; accent: string }) {
 
 /** "Cijena završava za …" + "Ostalo na stanju: …". Real campaign end, real stock only. */
 export function UrgencyPanel({ slug, compact = false }: { slug: string; compact?: boolean }) {
-  const bn = useBlackNovember();
+  const end = priceEnd(slug);
+  const bn = useCountdownTo(end);
   const accent = themeFor(`/${slug}`).accent;
   const ringAccent = accent === "#FFC400" || accent === "#FFC107" ? "#C78A00" : accent;
   const stock = bySlug(slug)?.stock;
-  const soon = bn.mounted && BLACK_NOVEMBER_END - Date.now() < SOON_MS;
+  const soon = bn.mounted && end - Date.now() < SOON_MS;
 
   if (!bn.active && stock == null) return null;
 
   return (
     <div className="flex min-w-0 items-center gap-2.5 text-[#1D1D1F]">
       {/* Phone bar: no ring, so text and the "Naruči" button never overlap on narrow Androids. */}
-      {bn.active && !compact && <TimeRing accent={ringAccent} size={44} />}
+      {bn.active && !compact && <TimeRing accent={ringAccent} size={44} end={end} span={bySlug(slug)?.priceUntil ? DEAL_MS : CAMPAIGN_MS} />}
       <div className="min-w-0 leading-tight">
         {bn.active && (
           <>
@@ -131,7 +133,7 @@ function QuickOrder({ slug, cfg }: { slug: string; cfg: QuickOrderConfig }) {
   const [open, setOpen] = useState(false);
   const product = bySlug(slug);
   const theme = themeFor(`/${slug}`);
-  const bn = useBlackNovember();
+  const bn = useCountdownTo(priceEnd(slug));
 
   const show = useCallback(() => {
     setOpen(true);
@@ -286,7 +288,7 @@ function OptionGrid({ title, options, value, onChange, accent, on, cols }: {
 function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConfig; onClose: () => void }) {
   const product = bySlug(slug);
   const theme = themeFor(`/${slug}`);
-  const bn = useBlackNovember();
+  const bn = useCountdownTo(priceEnd(slug));
   const { honeypot, protectionPayload } = useOrderProtection();
 
   const firstSize = cfg.sizes?.find(s => !s.soldOut)?.value ?? "";
@@ -435,7 +437,7 @@ function OrderDialog({ slug, cfg, onClose }: { slug: string; cfg: QuickOrderConf
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ background: theme.accent, color: theme.on }}>
                     <Check size={20} strokeWidth={3} />
                   </span>
-                  <p className="text-[15px] font-semibold leading-snug">Black December cijena je već uračunata</p>
+                  <p className="text-[15px] font-semibold leading-snug">{product?.priceUntil ? "Akcijska" : "Black December"} cijena je već uračunata</p>
                 </div>
               )}
 

@@ -8,11 +8,22 @@ import { useEffect, useState } from "react";
  * 1 January 2027, 00:00 Sarajevo time (CET = UTC+1).
  */
 import { BLACK_NOVEMBER_END } from "./campaign-dates";
+import { bySlug } from "./catalog";
 
 export { BLACK_NOVEMBER_END, isBlackNovember } from "./campaign-dates";
 
 /** Live campaign state, re-checked every second so it flips off at midnight without a reload. */
 export function useBlackNovember() {
+  return useCountdownTo(BLACK_NOVEMBER_END);
+}
+
+/** End of the current price for one product: its own `priceUntil`, otherwise the campaign end. */
+export const priceEnd = (slug: string) => {
+  const own = bySlug(slug)?.priceUntil;
+  return own ? Date.parse(own) : BLACK_NOVEMBER_END;
+};
+
+export function useCountdownTo(end: number) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
@@ -21,7 +32,7 @@ export function useBlackNovember() {
   }, []);
   // Before mount (SSR) assume the campaign state at render time.
   const t = now ?? Date.now();
-  const left = Math.max(0, BLACK_NOVEMBER_END - t);
+  const left = Math.max(0, end - t);
   return {
     active: left > 0,
     mounted: now !== null,

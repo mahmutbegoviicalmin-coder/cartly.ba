@@ -60,6 +60,7 @@ export const QUICK_ORDER: Record<string, QuickOrderConfig> = {
   "zirafa-brusilica":       { api: "/api/zirafa-order",        price: 169.9, delivery: 10, externalId: true, pixelId: "zirafa-brusilica", pixelName: "Žirafa brusilica" },
   "makita-brusilica":       { api: "/api/makita-order",        price: 84.9,  delivery: 0,  requirePostal: true, externalId: true, sourceUrl: true, pixelId: "makita-aku-brusilica", pixelName: "Makita aku brusilica" },
   "makita-brusilica-1500w": { api: "/api/makita-1500-order",   price: 57.9,  delivery: 0,  requirePostal: true, externalId: true, sourceUrl: true, pixelId: "makita-brusilica-1500w", pixelName: "Makita brusilica 1500W" },
+  "aparat-za-varenje":      { api: "/api/varenje-order",       price: 74.9,  delivery: 0,   externalId: true, sourceUrl: true, pixelId: "milwaukee-aparat-za-varenje", pixelName: "Milwaukee aparat za varenje" },
   "masina-za-sisanje":      { api: "/api/masina-order",        price: 89.9,  delivery: 10, maxQty: 3, externalId: true, pixelId: "masina-za-sisanje", pixelName: "Mašina za šišanje ovaca 1200W" },
   "celicna-cetka":          { api: "/api/cetka-order",         price: 24.9,  delivery: 10, pixelId: "celicna-cetka", pixelName: "Čelična četka za trimer (1+1 gratis)" },
   "radne-patike-aeox":      { api: "/api/aeox-order",          price: 59.9,  delivery: 0,  maxQty: 3, sizes: range(41, 47, [41, 46, 47]), pixelId: "radne-patike-aeox", pixelName: "Aeox Plus S3 radne patike" },

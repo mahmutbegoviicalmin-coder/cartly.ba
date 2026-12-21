@@ -77,8 +77,9 @@ function opisPosiljke(orderNumber: string, velicine: Velicina[]): string {
     ZRF: "Žirafa Brusilica za Zidove",
     MKB: "Makita Brusilica",
     MKK: "Makita Brusilica 1500W",
+    VAR: "Aparat za varenje",
   };
-  if ((prefix === "MKB" || prefix === "MKK") && (velicine ?? []).some((v) => /poklon/i.test(String(v.velicina)))) {
+  if ((prefix === "MKB" || prefix === "MKK" || prefix === "VAR") && (velicine ?? []).some((v) => /poklon/i.test(String(v.velicina)))) {
     return `${MAP[prefix]} + Poklon`;
   }
   if (prefix === "CRT") {

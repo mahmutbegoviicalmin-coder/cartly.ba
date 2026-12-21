@@ -30,6 +30,7 @@ export async function GET(req: NextRequest) {
     APP: "AirPods Pro",
     MKB: "Makita Aku Brusilica",
     MKK: "Makita Brusilica 1500W",
+    VAR: "Aparat za varenje",
   };
 
   const [resOrders, resCetka, resUsm, resKomr] = await Promise.all([

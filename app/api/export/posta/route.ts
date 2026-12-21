@@ -275,6 +275,7 @@ function sadrzaj(orderNumber: string, velicine: Velicina[]): string {
     APP: "AirPods Pro",
     MKB: "Makita Brusilica",
     MKK: "Makita Brusilica 1500W",
+    VAR: "Aparat za varenje",
   };
   return MAP[prefix] ?? "Paket";
 }
