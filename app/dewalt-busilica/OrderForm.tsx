@@ -51,8 +51,7 @@ export default function OrderForm({ onFirstInteraction, onSuccess }: Props) {
     if (!/^[0-9+\s\-()]{6,}$/.test(telefon.trim())) { setError("Unesite ispravan broj telefona."); return; }
     setLoading(true); setError(null);
     try {
-      // Payload unchanged from the previous page version.
-      const res  = await fetch("/api/dewalt-order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ime: form.ime, adresa: form.adresa, grad: form.grad, telefon: form.telefon, poklon: gift }) });
+      const res  = await fetch("/api/dewalt-order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ime: form.ime, adresa: form.adresa, grad: form.grad, telefon: form.telefon, postanski: /^\d{5}$/.test(postanski_broj) ? postanski_broj : "", poklon: gift }) });
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error || "Greška pri slanju.");
       // orderNumber as eventID deduplicates against the server-side CAPI event

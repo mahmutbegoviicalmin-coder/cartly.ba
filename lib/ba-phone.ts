@@ -56,6 +56,27 @@ export function isValidBaPhone(raw: string): boolean {
   return normalizeBaPhone(raw) !== null;
 }
 
+const CYR: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", ђ: "đ", е: "e", ж: "ž", з: "z", и: "i",
+  ј: "j", к: "k", л: "l", љ: "lj", м: "m", н: "n", њ: "nj", о: "o", п: "p", р: "r",
+  с: "s", т: "t", ћ: "ć", у: "u", ф: "f", х: "h", ц: "c", ч: "č", џ: "dž", ш: "š",
+};
+
+/** Serbian Cyrillic → Latin ("БИЈЕЉИНА" → "BIJELJINA"). Latin text is returned unchanged. */
+export function toLatin(value: string): string {
+  const chars = Array.from(value);
+  const isUpper = (c?: string) => !!c && c !== c.toLowerCase();
+  return chars.map((c, i) => {
+    const latin = CYR[c.toLowerCase()];
+    if (!latin) return c;
+    if (!isUpper(c)) return latin;
+    if (latin.length === 1 || isUpper(chars[i + 1]) || (!CYR[chars[i + 1]?.toLowerCase()] && isUpper(chars[i - 1]))) {
+      return latin.toUpperCase();
+    }
+    return latin[0].toUpperCase() + latin.slice(1);
+  }).join("");
+}
+
 function lettersOf(value: string): string {
   return value.toLowerCase().replace(/[^a-zčćžšđàáäéèëíóöúü]/gi, "");
 }

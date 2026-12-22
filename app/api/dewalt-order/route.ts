@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
     const guarded = await guardCustomerOrder(request, body);
     if (!guarded.ok) return guarded.response;
     const gift = wantsGift(body);
-    const { ime, telefon, adresa, grad } = guarded.fields;
+    const { ime, telefon, adresa, grad, postanski } = guarded.fields;
 
     const cijena_proizvoda = UNIT_PRICE;
     const ukupno           = cijena_proizvoda + DELIVERY + (gift ? GIFT_PRICE : 0);
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       .insert({
         ime,
         telefon,
-        adresa: stampIp(adresa, guarded.fields.ip),
+        adresa: stampIp(postanski ? `${adresa}, ${postanski}` : adresa, guarded.fields.ip),
         grad,
         velicine:        [{ velicina: "DeWalt 28V XR Set", kolicina: 1 }],
         ukupno_pari:     1,
@@ -150,6 +150,16 @@ ${giftEmailBanner(gift)}
           <p style="margin:0 0 3px;font-size:10px;font-weight:700;color:#AAAAAA;text-transform:uppercase;letter-spacing:0.08em;">Grad</p>
           <table width="100%" cellpadding="0" cellspacing="0"><tr>
             <td><p style="margin:0;font-size:16px;font-weight:700;color:#0A0A0A;user-select:all;cursor:pointer;">${grad}</p></td>
+            <td style="width:22px;text-align:right;vertical-align:middle;font-size:14px;color:#BBBBBB;padding-left:6px;">📋</td>
+          </tr></table>
+        </div>
+      </td></tr>
+
+      <tr><td style="padding-bottom:8px;">
+        <div style="background:#F7F7F7;border-radius:8px;padding:10px 14px;">
+          <p style="margin:0 0 3px;font-size:10px;font-weight:700;color:#AAAAAA;text-transform:uppercase;letter-spacing:0.08em;">Poštanski broj</p>
+          <table width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td><p style="margin:0;font-size:16px;font-weight:700;color:#0A0A0A;user-select:all;cursor:pointer;">${postanski || "—"}</p></td>
             <td style="width:22px;text-align:right;vertical-align:middle;font-size:14px;color:#BBBBBB;padding-left:6px;">📋</td>
           </tr></table>
         </div>

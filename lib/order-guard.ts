@@ -7,6 +7,7 @@ import {
   looksLikeRealPlace,
   normalizeBaPhone,
   PHONE_ERROR,
+  toLatin,
 } from "@/lib/ba-phone";
 
 const DUPLICATE_WINDOW_MS = 5 * 60 * 1000;
@@ -160,12 +161,13 @@ export async function guardCustomerOrder(
     return fail(error, status);
   };
 
-  const imeFirst = str(body, "ime", "name");
-  const prezime = str(body, "prezime");
+  // Cyrillic is accepted and stored in Latin, so labels and the courier import can read it.
+  const imeFirst = toLatin(str(body, "ime", "name"));
+  const prezime = toLatin(str(body, "prezime"));
   const fullName = `${imeFirst} ${prezime}`.replace(/\s+/g, " ").trim();
   const telefon = str(body, "telefon", "phone");
-  const adresa = str(body, "adresa", "address");
-  const grad = str(body, "grad", "city");
+  const adresa = toLatin(str(body, "adresa", "address"));
+  const grad = toLatin(str(body, "grad", "city"));
   const postanski = str(body, "postanski", "postanski_broj", "postalCode", "zip");
 
   if (options?.requirePrezime && !prezime) {
