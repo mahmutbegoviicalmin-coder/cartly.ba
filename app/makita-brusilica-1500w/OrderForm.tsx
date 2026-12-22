@@ -136,7 +136,8 @@ export default function OrderForm({ onClose }: { onClose?: () => void }) {
       const bad = Array.from(e.currentTarget.querySelectorAll<HTMLInputElement>("input.mk-input"))
         .find((el) => errs[el.name as keyof Fields]);
       bad?.focus({ preventScroll: true });
-      bad?.scrollIntoView({ block: "center", behavior: "smooth" });
+      // After the messages are drawn, and without animation: the layout shift cancels a smooth scroll.
+      setTimeout(() => bad?.scrollIntoView({ block: "center", behavior: "instant" }), 50);
       return;
     }
 
