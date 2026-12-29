@@ -11,7 +11,7 @@ const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${pa
 /** Brand shown in Google for each product (only where the product really is that brand). */
 const BRANDS: Record<string, string> = {
   "milwaukee-set-31": "Milwaukee", "milwaukee-busilica": "Milwaukee", "brusilica": "Milwaukee",
-  "dewalt-busilica": "DeWalt", "makita-brusilica": "Makita", "makita-brusilica-1500w": "Makita",
+  "dewalt-busilica": "DeWalt", "makita-brusilica": "Makita", "makita-set-alata": "Makita", "makita-brusilica-1500w": "Makita",
   "radne-patike-aeox": "Aeox", "radne-patike-hammer": "Hammer", "radne-patike-richeng": "Richeng",
   "kamera": "V380",
 };

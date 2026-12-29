@@ -39,6 +39,8 @@ export type QuickOrderConfig = {
   externalId?: boolean;
   /** Send the page URL as `sourceUrl`. */
   sourceUrl?: boolean;
+  /** The page draws its own bottom bar; only the pop-up is shared. */
+  ownBar?: boolean;
   /** Pixel content id + name for Purchase / InitiateCheckout. */
   pixelId: string;
   pixelName: string;
@@ -58,6 +60,7 @@ export const QUICK_ORDER: Record<string, QuickOrderConfig> = {
   "milwaukee-busilica":     { api: "/api/narudzba",            price: 69.9,  delivery: 10, pixelId: "milwaukee-busilica", pixelName: "Milwaukee M18 bušilica" },
   "set-2u1":                { api: "/api/set2u1-order",        price: 104.9, delivery: 10, requirePostal: true, maxQty: 3, pixelId: "set-2u1", pixelName: "Set 2 u 1" },
   "zirafa-brusilica":       { api: "/api/zirafa-order",        price: 169.9, delivery: 10, externalId: true, pixelId: "zirafa-brusilica", pixelName: "Žirafa brusilica" },
+  "makita-set-alata":       { api: "/api/makita-set-order",    ownBar: true, price: 74.9,  delivery: 10, requirePostal: true, externalId: true, sourceUrl: true, pixelId: "makita-set-alata", pixelName: "Makita 48V Set Alata" },
   "makita-brusilica":       { api: "/api/makita-order",        price: 84.9,  delivery: 0,  requirePostal: true, externalId: true, sourceUrl: true, pixelId: "makita-aku-brusilica", pixelName: "Makita aku brusilica" },
   "makita-brusilica-1500w": { api: "/api/makita-1500-order",   price: 57.9,  delivery: 0,  requirePostal: true, externalId: true, sourceUrl: true, pixelId: "makita-brusilica-1500w", pixelName: "Makita brusilica 1500W" },
   "aparat-za-varenje":      { api: "/api/varenje-order",       price: 74.9,  delivery: 0,   externalId: true, sourceUrl: true, pixelId: "milwaukee-aparat-za-varenje", pixelName: "Milwaukee aparat za varenje" },

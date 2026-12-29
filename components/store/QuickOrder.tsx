@@ -165,7 +165,7 @@ function QuickOrder({ slug, cfg }: { slug: string; cfg: QuickOrderConfig }) {
       {/* Space so the bar never covers the page's last content on phones. */}
       <div aria-hidden="true" className="h-[92px] md:hidden" />
 
-      {!open && !pageFormActive && (
+      {!open && !pageFormActive && !cfg.ownBar && (
         <>
           {/* Phone: bar at the bottom. */}
           <div className="fixed inset-x-0 bottom-0 z-[90] border-t border-black/[0.08] bg-white/95 px-3 pt-2.5 backdrop-blur-md md:hidden" style={{ paddingBottom: "max(10px, env(safe-area-inset-bottom))" }}>

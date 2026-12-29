@@ -98,7 +98,7 @@ const PREFIX_OPIS: Record<string, string> = {
   MLW: "Milwaukee M18 Bušilica", MS3: "Milwaukee Set 3.1", DWL: "DeWalt Set", DWT: "DeWalt Set",
   S2U: "Set 2 u 1", BRS: "Brusilica", ZQS: "Zvučnik", KMR: "Kamera",
   ZRF: "Žirafa Brusilica za Zidove", APP: "AirPods Pro", MTP: "Motorna pila", HMR: "Hammer S3 Patike",
-  AEX: "Aeox Plus S3 Patike", MKB: "Makita Brusilica", MKK: "Makita Brusilica 1500W", VAR: "Aparat za varenje", RCH: "Richeng S3 Patike", PAT: "Richeng S3 Patike", PRS: "Prsluk za spašavanje",
+  AEX: "Aeox Plus S3 Patike", MKB: "Makita Brusilica", MKS: "Makita Set Alata", MKK: "Makita Brusilica 1500W", VAR: "Aparat za varenje", RCH: "Richeng S3 Patike", PAT: "Richeng S3 Patike", PRS: "Prsluk za spašavanje",
 };
 
 const COLOR_LABELS: Record<string, string> = {
@@ -192,7 +192,7 @@ async function fetchFromOrders(
     let adresa = stripIp(String(o.adresa ?? ""));
     let ptt: string | undefined;
     // Makita orders store "Ulica 1, 71000" → split the customer's postal code back out.
-    if (/^MK[BK]-/.test(String(o.order_number ?? ""))) {
+    if (/^MK[BKS]-/.test(String(o.order_number ?? ""))) {
       const m = adresa.match(/^(.*),\s*(\d{5})$/);
       if (m) { adresa = m[1]; ptt = m[2]; }
     }

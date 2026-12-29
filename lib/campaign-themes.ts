@@ -14,6 +14,7 @@ const THEMES: Record<string, PageTheme> = {
   "milwaukee-busilica":     { accent: "#DB011C", on: "#FFFFFF" },
   "set-2u1":                { accent: "#DB011C", on: "#FFFFFF" },
   "zirafa-brusilica":       { accent: "#DC2626", on: "#FFFFFF" },
+  "makita-set-alata":       { accent: "#008290", on: "#FFFFFF" },
   "makita-brusilica":       { accent: "#FF3B30", on: "#FFFFFF" },
   "makita-brusilica-1500w": { accent: "#FF3B30", on: "#FFFFFF" },
   "aparat-za-varenje":      { accent: "#D70015", on: "#FFFFFF" },

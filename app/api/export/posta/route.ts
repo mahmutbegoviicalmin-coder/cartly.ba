@@ -274,6 +274,7 @@ function sadrzaj(orderNumber: string, velicine: Velicina[]): string {
     ZRF: "Žirafa Brusilica za Zidove",
     APP: "AirPods Pro",
     MKB: "Makita Brusilica",
+    MKS: "Makita Set Alata",
     MKK: "Makita Brusilica 1500W",
     VAR: "Aparat za varenje",
   };

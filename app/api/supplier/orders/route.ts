@@ -29,6 +29,7 @@ export async function GET(req: NextRequest) {
     MSS: "Mašina za šišanje",
     APP: "AirPods Pro",
     MKB: "Makita Aku Brusilica",
+    MKS: "Makita Set Alata",
     MKK: "Makita Brusilica 1500W",
     VAR: "Aparat za varenje",
   };

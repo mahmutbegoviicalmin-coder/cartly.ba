@@ -35,6 +35,7 @@ export const PRODUCTS: ProductDef[] = [
   { key: "kamera",        label: "WiFi PTZ Kamera",        source: "orders", prefixes: ["KMR"] },
   { key: "airpods",       label: "AirPods Pro",            source: "orders", prefixes: ["APP"] },
   { key: "makita-brusilica", label: "Makita Aku Brusilica", source: "orders", prefixes: ["MKB"] },
+  { key: "makita-set",    label: "Makita 48V Set Alata",  source: "orders", prefixes: ["MKS"] },
   { key: "makita-1500w",  label: "Makita Brusilica 1500W", source: "orders", prefixes: ["MKK"] },
   { key: "aparat-za-varenje", label: "Aparat za varenje",   source: "orders", prefixes: ["VAR"] },
   { key: "motorna-pila",  label: "Motorna pila",           source: "orders", prefixes: ["MTP"] },

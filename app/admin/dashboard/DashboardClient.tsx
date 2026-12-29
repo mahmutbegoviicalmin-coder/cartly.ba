@@ -129,6 +129,7 @@ const PRODUCT_MAP: Record<string, { label: string; tint: string; ink: string; Ic
   PRS: { label: "Prsluk", tint: "rgba(10,132,255,0.18)", ink: "#64d2ff", Icon: Shield },
   ZRF: { label: "Žirafa", tint: "rgba(100,210,255,0.14)", ink: "#64d2ff", Icon: MoveVertical },
   MKK: { label: "Makita 1500W", tint: "rgba(0,199,190,0.16)", ink: "#66d4cf", Icon: CircleDot },
+  MKS: { label: "Makita set", tint: "rgba(0,199,190,0.16)", ink: "#66d4cf", Icon: Wrench },
   MKB: { label: "Makita brusilica", tint: "rgba(0,199,190,0.16)", ink: "#66d4cf", Icon: CircleDot },
   VAR: { label: "Aparat za varenje", tint: "rgba(255,69,58,0.18)", ink: "#ff6961", Icon: Wrench },
   APP: { label: "AirPods Pro", tint: "rgba(255,255,255,0.08)", ink: "#f5f5f7", Icon: Headphones },
@@ -435,7 +436,7 @@ function EditOrderModal({ order, onClose, onSave }: {
         </div>
         {field("ime", "Ime i prezime")}
         {field("telefon", "Telefon")}
-        {field("adresa", "Adresa", /^MK[BK]-/.test(order.order_number ?? "") ? "Na kraju ostavi poštanski broj, npr. \"Titova 12, 71000\"" : undefined)}
+        {field("adresa", "Adresa", /^MK[BKS]-/.test(order.order_number ?? "") ? "Na kraju ostavi poštanski broj, npr. \"Titova 12, 71000\"" : undefined)}
         {field("grad", "Grad", "Piši puni naziv grada, npr. Banja Luka, Sarajevo, Mostar")}
         {err && <p className="ad-edit-err">{err}</p>}
         <div className="ad-edit-foot">
