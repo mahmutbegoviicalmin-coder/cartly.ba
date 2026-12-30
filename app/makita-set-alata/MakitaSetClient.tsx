@@ -8,7 +8,7 @@ import { ShipNote } from "@/components/store/ShipNote";
 import OrderForm from "./OrderForm";
 import Gallery from "./Gallery";
 import { OfferCard, OrderButton, StickyBar } from "./Deal";
-import { CONTENT_ID, FAQ, IMG, JOBS, KIT, PRICE, PRODUCT } from "./product";
+import { CONTENT_ID, FAQ, IMG, JOBS, KIT, PIECES, PRICE, PRODUCT } from "./product";
 
 const PIXEL = { content_name: PRODUCT, content_ids: [CONTENT_ID], content_type: "product", value: PRICE, currency: "BAM" };
 
@@ -92,6 +92,7 @@ export default function MakitaSetClient() {
         {/* The case and its packing list; picking a job marks the tools it needs */}
         <section className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:py-28">
           <h2 className="ms-h max-w-[720px] text-[30px] leading-[1.14] sm:text-[46px]">Sve što je u koferu</h2>
+          <p className="mt-3 text-[16px] leading-[1.5] text-[#3A4E4D] lg:text-[18px]">{PIECES} komada alata i pribora u jednom koferu</p>
 
           <div className="mt-8 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             <div className="lg:sticky lg:top-8 lg:self-start">
@@ -119,7 +120,8 @@ export default function MakitaSetClient() {
                       const on = !uses || uses.includes(it.id);
                       return (
                         <li key={it.id} className={`flex min-h-12 items-center gap-3 border-b border-[#DCE4E3] text-[15.5px] transition-opacity duration-200 ${on ? "" : "opacity-30"}`}>
-                          <span className="flex-1">{it.qty && <span className="font-semibold">{it.qty} </span>}{it.name}</span>
+                          <span className="w-8 shrink-0 font-semibold tabular-nums">{it.qty}×</span>
+                          <span className="flex-1">{it.name}</span>
                           {uses && on && <Check size={20} strokeWidth={2.5} className="text-[#007380]" aria-label="treba za ovaj posao" />}
                         </li>
                       );

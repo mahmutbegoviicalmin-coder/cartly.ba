@@ -13,6 +13,7 @@ export const ADNAN_PRODUCTS: Record<string, { label: string; cost: number; base:
   VAR: { label: "Milwaukee aparat za varenje", cost: 45, base: 74.9, delivery: 0 },
   BRS: { label: "Milwaukee aku brusilica",  cost: 55, base: 89.9, delivery: 10 },
   DWL: { label: "DeWalt set",               cost: 50, base: 84.9, delivery: 10 },
+  MKS: { label: "Makita set alata",         cost: 50, base: 84.9, delivery: 10 },
 };
 
 /** Gift (brusne ploče): customer pays +5 KM, it costs us 2 KM → 3 KM profit. */

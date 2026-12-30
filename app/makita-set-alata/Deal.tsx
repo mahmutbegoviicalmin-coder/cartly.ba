@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AlarmClock, Banknote, BatteryFull, ShoppingBag, Truck } from "lucide-react";
 import { pad2, priceEnd, useCountdownTo } from "@/lib/campaign";
 import { openQuickOrder } from "@/components/store/QuickOrder";
-import { DELIVERY, IMG, km, PRICE, SLUG } from "./product";
+import { DELIVERY, IMG, km, OLD_PRICE, PRICE, SLUG } from "./product";
 
 /** Red order button; wears a Santa hat while the December campaign runs. */
 export function OrderButton({ onClick, className = "", children }: { onClick: () => void; className?: string; children: React.ReactNode }) {
@@ -67,9 +67,14 @@ export function OfferCard({ onOrder }: { onOrder: () => void }) {
             <span className="text-[17px] leading-none sm:text-[21px]">KM</span>
           </span>
         </p>
-        <p className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EDF3F3] px-3 py-2 text-[13px] font-medium text-[#0B2A2D]">
-          <Truck size={16} strokeWidth={2} className="text-[#007380]" /> + {km(DELIVERY)}
-        </p>
+        <div className="flex flex-col items-end gap-2">
+          <p className="pr-1 text-[18px] font-medium leading-none text-[#5B6C6B] sm:text-[21px]">
+            <span className="sr-only">Stara cijena </span><s className="decoration-[#D81F2E] decoration-2">{km(OLD_PRICE)}</s>
+          </p>
+          <p className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EDF3F3] px-3 py-2 text-[13px] font-medium text-[#0B2A2D]">
+            <Truck size={16} strokeWidth={2} className="text-[#007380]" /> + {km(DELIVERY)}
+          </p>
+        </div>
       </div>
 
       <OrderButton onClick={onOrder} className="mt-3.5 h-[60px] w-full gap-2.5 text-[18px]">
@@ -110,7 +115,7 @@ export function StickyBar({ hidden }: { hidden: boolean }) {
           <Image src={IMG.set} alt="" fill sizes="56px" className="object-contain p-1" />
         </span>
         <div className="min-w-0 flex-1 whitespace-nowrap">
-          <p className="text-[21px] font-semibold leading-none tracking-[-0.02em] text-[#0B2A2D]">{km(PRICE)}</p>
+          <p className="text-[21px] font-semibold leading-none tracking-[-0.02em] text-[#0B2A2D]">{km(PRICE)} <s className="ml-1 hidden text-[14px] font-medium tracking-normal text-[#5B6C6B] min-[480px]:inline">{km(OLD_PRICE)}</s></p>
           <p className="mt-2 flex items-center gap-1 text-[12.5px] font-medium leading-none tabular-nums text-[#B71725]">
             {t.active && t.mounted
               ? <><AlarmClock size={14} strokeWidth={2} /> {t.days > 0 && `${t.days} d `}{pad2(t.hours)}:{pad2(t.minutes)}:{pad2(t.seconds)}</>
